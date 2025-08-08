@@ -1,6 +1,7 @@
+// header_image.dart
 import 'package:flutter/material.dart';
 import '../../../constants/app_assets.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 import 'woman_image.dart';
 
 class HeaderImage extends StatelessWidget {
@@ -10,14 +11,14 @@ class HeaderImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SizedBox(
-        width: AppSizes.backgroundWidth,
-        height: AppSizes.backgroundHeight,
+        width: AppDimens.backgroundWidth,
+        height: AppDimens.backgroundHeight,
         child: Stack(
           children: [
             Image.asset(
               AppAssets.background,
-              width: AppSizes.backgroundWidth,
-              height: AppSizes.backgroundHeight,
+              width: AppDimens.backgroundWidth,
+              height: AppDimens.backgroundHeight,
               fit: BoxFit.contain,
             ),
             const Align(

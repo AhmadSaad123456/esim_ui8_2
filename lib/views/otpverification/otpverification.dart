@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../../constants/app_assets.dart';
-import '../../constants/app_sizes.dart';
+import '../../constants/dimens.dart';
+import '../../router/app_router.dart';
 import '../forgot_password/widgets/header_image.dart';
 import 'widgets/otp_app_bar.dart';
 import 'widgets/otp_content_section.dart';
 
 class OtpVerification extends StatefulWidget {
   const OtpVerification({Key? key}) : super(key: key);
+  static const String routeName = AppRouter.otpVerification;
 
   @override
   State<OtpVerification> createState() => _OtpVerificationState();
@@ -53,16 +56,16 @@ class _OtpVerificationState extends State<OtpVerification> {
     return HeaderImage(
       backgroundImage: AppAssets.background2,
       foregroundImage: AppAssets.modal,
-      backgroundWidth: AppSizes.backgroundWidth2,
-      backgroundHeight: AppSizes.backgroundHeight2,
-      foregroundWidth: AppSizes.womanWidth2,
-      foregroundHeight: AppSizes.womanHeight2,
+      backgroundWidth: AppDimens.backgroundWidth2,
+      backgroundHeight: AppDimens.backgroundHeight2,
+      foregroundWidth: AppDimens.womanWidth2,
+      foregroundHeight: AppDimens.womanHeight2,
     );
   }
 }
 
 class OtpConstants {
-  static const double topSpacing = AppSizes.spacing20;
-  static const double afterImageSpacing = AppSizes.spacing60;
-  static const double horizontalPadding = AppSizes.spacing15;
+  static const double topSpacing = AppDimens.spacing20;
+  static const double afterImageSpacing = AppDimens.spacing60;
+  static const double horizontalPadding = AppDimens.spacing15;
 }

@@ -13,47 +13,44 @@ class WalletCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = ScreenUtil().screenWidth;
-    final hp = 22.r * 2;
-
-    final gradientWidth = screenWidth - hp - 30;
-    final gradientHeight = AppDimens.walletCardHeight;
-
-    const circleBase = 97.0;
-    final circleSize = circleBase.r;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final horizontalPadding = (AppDimens.paddingLarge * 2).w;
+    final gradientWidth = screenWidth - horizontalPadding - AppDimens.spacingMedium.w;
+    final gradientHeight = AppDimens.walletCardHeight.h;
 
     return SizedBox(
-      width: screenWidth - hp,
-      height: AppDimens.walletCardHeight,
+      width: screenWidth - horizontalPadding,
+      height: AppDimens.walletCardHeight.h,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           // Back Layer
           Positioned(
             left: 0,
-            top: AppDimens.cardLayer1Top,
+            top: AppDimens.spacingSmall.h,
             child: _buildCardLayer(
-              width: screenWidth - hp,
-              height: 134,
+              width: screenWidth - horizontalPadding,
+              height: 134.h,
               colors: const [Color(0xFFFDAA90), Color(0xFFFDAA90)],
             ),
           ),
 
           // Middle Layer
           Positioned(
-            left: 7,
-            top: AppDimens.cardLayer2Top,
+            left: 7.w,
+            top: AppDimens.spacingXSmall.h,
             child: _buildCardLayer(
-              width: screenWidth - hp - 14,
-              height: 154,
+              width: screenWidth - horizontalPadding - 14.w,
+              height: 154.h,
               colors: const [Color(0xFF7AD0FF), Color(0xFF7AD0FF)],
             ),
           ),
 
           // Frontmost Layer
           Positioned(
-            left: 15,
-            top: AppDimens.cardLayer3Top,
+            left: 15.w,
+            top: 0,
+            right: 15.w,
             child: SizedBox(
               width: gradientWidth,
               height: gradientHeight,
@@ -63,7 +60,7 @@ class WalletCard extends StatelessWidget {
                   _buildCardLayer(
                     width: gradientWidth,
                     height: gradientHeight,
-                    borderRadius: AppDimens.walletCardBorderRadius,
+                    borderRadius: AppDimens.cardRadiusLarge.r,
                     colors: const [
                       Color(0xFFD8ECF7),
                       Color(0xFFD6F2E4),
@@ -74,19 +71,23 @@ class WalletCard extends StatelessWidget {
 
                   // Left Circle
                   Positioned(
-                    left: 5,
-                    top: (gradientHeight - circleSize) / 1.5,
+                    left: 5.w,
+                    top: (gradientHeight - 97.h) / 1.5,
                     child: Transform.rotate(
                       angle: -2.44346,
                       child: Container(
-                        width: circleSize,
-                        height: circleSize,
+                        width: 97.w,
+                        height: 97.h,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: LinearGradient(
-                            colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
+                            colors: [
+                              const Color(0xFFFFFFFF),
+                              const Color(0x00FFFFFF),
+                            ],
+                            stops: const [0.0, 1.0],
                           ),
                         ),
                       ),
@@ -95,17 +96,21 @@ class WalletCard extends StatelessWidget {
 
                   // Right Circle
                   Positioned(
-                    left: 78,
-                    top: (gradientHeight - circleSize) / 1.5,
+                    left: 78.w,
+                    top: (gradientHeight - 97.h) / 1.5,
                     child: Container(
-                      width: circleSize,
-                      height: circleSize,
+                      width: 97.w,
+                      height: 97.h,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
-                          colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
+                          colors: [
+                            const Color(0xFFFFFFFF),
+                            const Color(0x00FFFFFF),
+                          ],
+                          stops: const [0.0, 1.0],
                         ),
                       ),
                     ),
@@ -118,7 +123,10 @@ class WalletCard extends StatelessWidget {
           // Card Content
           Positioned.fill(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 27.w, vertical: 20.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppDimens.paddingLarge.w,
+                vertical: AppDimens.paddingSmall.h,
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -131,8 +139,8 @@ class WalletCard extends StatelessWidget {
                         AppStrings.walletAddress,
                         maxLines: 1,
                         style: TextStyle(
-                          fontSize: 14.sp,
-                          color: AppColors.secondaryText,
+                          fontSize: AppDimens.fontSizeExtraSmall.sp,
+                          color: AppColors.textSecondary,
                           height: 1.5,
                         ),
                         textAlign: TextAlign.center,
@@ -145,8 +153,8 @@ class WalletCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 53.sp,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.primaryText,
-                            height: 1.2,
+                            color: AppColors.textPrimary,
+                            height: 1.3,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -155,30 +163,33 @@ class WalletCard extends StatelessWidget {
                   ),
 
                   // Bottom Text Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        AppStrings.userName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          color: AppColors.primaryText,
-                          height: 1.2,
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 10.h),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          AppStrings.userName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: AppDimens.fontSizeExtraDoubleSmall.sp,
+                            color: AppColors.textPrimary,
+                            height: 1.2,
+                          ),
                         ),
-                      ),
-                      Text(
-                        AppStrings.expiryDate,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          color: AppColors.primaryText,
-                          height: 1.2,
+                        Text(
+                          AppStrings.expiryDate,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: AppDimens.fontSizeExtraDoubleSmall.sp,
+                            color: AppColors.textPrimary,
+                            height: 1.2,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -188,7 +199,7 @@ class WalletCard extends StatelessWidget {
           // Mastercard Logo
           Positioned(
             right: 30.w,
-            top: 18.h,
+            top: AppDimens.paddingMedium.h,
             child: SvgPicture.asset(
               'assets/images/mastercard.svg',
               width: 38.w,
@@ -201,14 +212,14 @@ class WalletCard extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            bottom: 20.h,
+            bottom: AppDimens.paddingMedium.h,
             child: Center(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.refillButton,
+                  backgroundColor: AppColors.kBlack,
                   minimumSize: Size(132.w, 37.h),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(47.r),
+                    borderRadius: BorderRadius.circular(AppDimens.buttonRadius.r),
                   ),
                   padding: EdgeInsets.zero,
                 ),
@@ -217,7 +228,7 @@ class WalletCard extends StatelessWidget {
                   AppStrings.refillNow,
                   maxLines: 1,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: AppDimens.fontSizeExtraSmall.sp,
                     color: Colors.white,
                   ),
                 ),
@@ -232,7 +243,7 @@ class WalletCard extends StatelessWidget {
   Widget _buildCardLayer({
     required double width,
     required double height,
-    double borderRadius = 14,
+    double borderRadius = AppDimens.cardRadius,
     required List<Color> colors,
     List<double>? stops,
   }) {

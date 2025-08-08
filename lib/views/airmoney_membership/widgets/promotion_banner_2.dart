@@ -1,11 +1,10 @@
-// promotion_banner_2.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_strings.dart';
+import '../../../constants/dimens.dart';
 
 class PromotionBanner2 extends StatelessWidget {
   const PromotionBanner2({super.key});
@@ -14,10 +13,10 @@ class PromotionBanner2 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        vertical: AppSizes.bannerVerticalPadding.h,
-        horizontal: AppSizes.bannerHorizontalPadding.w,
+        vertical: AppDimens.bannerVerticalPadding.h,
+        horizontal: AppDimens.bannerHorizontalPadding.w,
       ),
-      margin: EdgeInsets.only(bottom: AppSizes.marginVertical.h),
+      margin: EdgeInsets.only(bottom: AppDimens.marginVertical.h),
       child: Row(
         children: [
           Expanded(

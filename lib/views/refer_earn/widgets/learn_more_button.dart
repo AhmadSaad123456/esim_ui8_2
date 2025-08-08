@@ -27,7 +27,7 @@ class LearnMoreButton extends StatelessWidget {
         style: TextStyle(
           fontFamily: 'Afacad',
           color: AppColors.subTextColor,
-          fontSize: AppDimens.textSizeLarge,
+          fontSize: AppDimens.textSizeLarge.sp,
           fontWeight: FontWeight.bold,
         ),
       ),

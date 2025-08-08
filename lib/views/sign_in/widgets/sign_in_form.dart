@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_strings.dart';
-import '../../forgot_password/forgot_password_page.dart';
-import '../../forgot_password/widgets/email_input_widget.dart';
-import '../../sign_up/sign_up_page.dart';
-import 'google_sign_in_button_widget.dart';
-import '../../widgets/password_input_widget.dart';
-import 'or_divider.dart';
-import 'auth_prompt_row.dart';
-import '../../widgets/continue_button.dart';
+import 'package:esim_ui8/constants/app_colors.dart';
+import 'package:esim_ui8/constants/app_strings.dart';
+import 'package:esim_ui8/views/forgot_password/forgot_password_page.dart';
+import 'package:esim_ui8/views/forgot_password/widgets/email_input_widget.dart';
+import 'package:esim_ui8/views/sign_up/sign_up_page.dart';
+import 'package:esim_ui8/views/sign_in/widgets/google_sign_in_button_widget.dart';
+import 'package:esim_ui8/views/widgets/password_input_widget.dart';
+import 'package:esim_ui8/views/sign_in/widgets/or_divider.dart';
+import 'package:esim_ui8/views/sign_in/widgets/auth_prompt_row.dart';
+import 'package:esim_ui8/views/widgets/continue_button.dart';
 
 class SignInForm extends StatelessWidget {
   static const double _inputFieldSpacing = 10;
@@ -52,10 +52,12 @@ class SignInForm extends StatelessWidget {
     return Align(
       alignment: Alignment.centerRight,
       child: TextButton(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const ForgotPasswordPage()),
-        ),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const ForgotPasswordPage()),
+          );
+        },
         child: Text(
           AppStrings.forgotPassword,
           style: TextStyle(
@@ -70,7 +72,9 @@ class SignInForm extends StatelessWidget {
   Widget _buildContinueButton() {
     return ContinueButton(
       hint: AppStrings.bioAction,
-      onPressed: () {},
+      onPressed: () {
+        // Add your sign-in logic here
+      },
     );
   }
 

@@ -1,10 +1,11 @@
+// info_row.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_fonts.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 
 class InfoRow extends StatelessWidget {
   final String title;
@@ -25,20 +26,20 @@ class InfoRow extends StatelessWidget {
           title,
           style: TextStyle(
             fontFamily: AppFonts.afacad,
-            color: AppColors.infoCardTextColor,
-            fontSize: AppSizes.fontSizeSmall.sp,
+            color: AppColors.textSecondary,
+            fontSize: AppDimens.fontSizeS.sp,
             height: 1.5,
           ),
           maxLines: 1,
           presetFontSizes: [14, 13, 12].map((e) => e.sp).toList(),
         ),
-        SizedBox(height: AppSizes.spacingExtraSmall.h),
+        SizedBox(height: AppDimens.spaceXS.h),
         AutoSizeText(
           value,
           style: TextStyle(
             fontFamily: AppFonts.afacad,
-            color: AppColors.infoCardTextColor,
-            fontSize: AppSizes.fontSizeMedium.sp,
+            color: AppColors.textSecondary,
+            fontSize: AppDimens.fontSizeM.sp,
             fontWeight: FontWeight.w500,
             height: 1.1,
           ),

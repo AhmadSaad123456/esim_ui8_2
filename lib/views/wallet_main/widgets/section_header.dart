@@ -4,6 +4,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_strings.dart';
+import '../../../constants/dimens.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
@@ -27,7 +28,7 @@ class SectionHeader extends StatelessWidget {
               title,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 18.sp,
+                fontSize: AppDimens.fontSizeMediumSmall.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.36,
               ),

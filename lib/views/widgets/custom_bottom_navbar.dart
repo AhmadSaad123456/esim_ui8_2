@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import '../../../constants/app_assets.dart';
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
-import '../../../constants/app_strings.dart';
+import '../../constants/app_assets.dart';
+import '../../constants/app_colors.dart';
+import '../../constants/dimens.dart';
+import '../../constants/app_strings.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -23,15 +23,15 @@ class CustomBottomNavBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(AppSizes.bottomNavBarBorderRadius.r),
-          topRight: Radius.circular(AppSizes.bottomNavBarBorderRadius.r),
+          topLeft: Radius.circular(AppDimens.bottomNavBarBorderRadius.r),
+          topRight: Radius.circular(AppDimens.bottomNavBarBorderRadius.r),
         ),
         color: Colors.white,
       ),
       padding: EdgeInsets.symmetric(
-        vertical: AppSizes.bottomNavBarVerticalPadding.h,
+        vertical: AppDimens.bottomNavBarVerticalPadding.h,
       ),
-      height: AppSizes.bottomNavBarHeight.h,
+      height: AppDimens.bottomNavBarHeight.h,
       child: Row(
         children: [
           _buildExpandedNavItem(0, AppStrings.homeTab, AppAssets.homeIcon),
@@ -60,18 +60,18 @@ class CustomBottomNavBar extends StatelessWidget {
           children: [
             SvgPicture.asset(
               icon,
-              width: AppSizes.bottomNavIconSize.w,
-              height: AppSizes.bottomNavIconSize.h,
+              width: AppDimens.bottomNavIconSize.w,
+              height: AppDimens.bottomNavIconSize.h,
               color: active ? AppColors.bottomNavActive : AppColors.bottomNavInactive,
               placeholderBuilder: (context) => const SizedBox.shrink(),
             ),
-            SizedBox(height: AppSizes.bottomNavLabelSpacing.h),
+            SizedBox(height: AppDimens.bottomNavLabelSpacing.h),
             AutoSizeText(
               label,
               maxLines: 1,
               minFontSize: 5,
               style: TextStyle(
-                fontSize: AppSizes.bottomNavLabelFontSize.sp,
+                fontSize: AppDimens.bottomNavLabelFontSize.sp,
                 fontWeight: FontWeight.w500,
                 color: active ? AppColors.bottomNavActive : AppColors.bottomNavInactive,
                 fontFamily: 'Afacad',

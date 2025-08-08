@@ -39,7 +39,7 @@ class ReferralCodeField extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Afacad',
                     color: AppColors.subTextColor,
-                    fontSize: AppDimens.textSizeMedium,
+                    fontSize: AppDimens.fontSizeSmall.sp,
                   ),
                 ),
                 SizedBox(height: AppDimens.spacingXSmall),
@@ -49,7 +49,7 @@ class ReferralCodeField extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Afacad',
                     color: AppColors.textColor,
-                    fontSize: AppDimens.textSizeMedium,
+                    fontSize: AppDimens.fontSizeExtraSmall.sp,
                   ),
                   decoration: const InputDecoration(
                     border: InputBorder.none,
@@ -64,8 +64,8 @@ class ReferralCodeField extends StatelessWidget {
             onPressed: onCopyPressed,
             icon: SvgPicture.asset(
               AppAssets.copy,
-              width: AppDimens.iconSizeSmall,
-              height: AppDimens.iconSizeMedium,
+              width: AppDimens.contactIconSizeSmall,
+              height: AppDimens.contactIconSizeSmall,
             ),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),

@@ -18,7 +18,7 @@ class SavedCardsBodyContent extends StatelessWidget {
           const SavedCardsIllustration(),
           const SavedCardsTitleText(),
           const SavedCardsDescriptionText(),
-          SizedBox(height: AppDimens.savedCardsButtonTopMargin.h),
+          SizedBox(height: AppDimens.spacing60.h), // Updated
         ],
       ),
     );

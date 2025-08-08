@@ -1,14 +1,15 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_strings.dart';
 import '../../constants/dimens.dart';
+import '../../router/app_router.dart';
 import 'widgets/data_plan_item_widget.dart';
 import 'widgets/section_header.dart';
 import 'widgets/transaction_card.dart';
 import 'widgets/wallet_card.dart';
-import 'package:esim_ui8/views/wallet_membership/wallet_membership_page.dart';
 
 const List<Map<String, String>> packageDataList = [
   {
@@ -52,22 +53,14 @@ class WalletMainPage extends StatelessWidget {
   const WalletMainPage({
     super.key,
     this.onWalletMembershipOpened,
-    this.onWalletMembershipClosed
+    this.onWalletMembershipClosed,
   });
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: AppStrings.walletTitle,
-      theme: ThemeData(
-        fontFamily: 'Afacad',
-        scaffoldBackgroundColor: AppColors.scaffoldBackground,
-      ),
-      home: WalletPage(
-        onWalletMembershipOpened: onWalletMembershipOpened,
-        onWalletMembershipClosed: onWalletMembershipClosed,
-      ),
+    return WalletPage(
+      onWalletMembershipOpened: onWalletMembershipOpened,
+      onWalletMembershipClosed: onWalletMembershipClosed,
     );
   }
 }
@@ -79,7 +72,7 @@ class WalletPage extends StatelessWidget {
   const WalletPage({
     super.key,
     this.onWalletMembershipOpened,
-    this.onWalletMembershipClosed
+    this.onWalletMembershipClosed,
   });
 
   @override
@@ -108,12 +101,12 @@ class WalletPage extends StatelessWidget {
   }
 
   Widget _buildAppHeader() => Padding(
-    padding: AppDimens.appHeaderPadding,
+    padding: EdgeInsets.all(AppDimens.paddingLarge.r),
     child: AutoSizeText(
       AppStrings.walletTitle,
       maxLines: 1,
       style: TextStyle(
-        fontSize: 18.sp,
+        fontSize: AppDimens.fontSizeLarge.sp,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.36,
       ),
@@ -121,22 +114,18 @@ class WalletPage extends StatelessWidget {
   );
 
   Widget _buildWalletCard(BuildContext context) => Padding(
-    padding: AppDimens.walletCardPadding,
+    padding: EdgeInsets.all(0.r),
     child: WalletCard(
       onRefillPressed: () {
         onWalletMembershipOpened?.call();
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => const WalletMembershipPage(),
-          ),
-        ).then((_) {
+        context.push(AppRouter.walletMembership).then((_) {
           onWalletMembershipClosed?.call();
         });
       },
     ),
   );
 }
+
 class TransactionHistorySection extends StatelessWidget {
   const TransactionHistorySection({super.key});
 
@@ -145,30 +134,30 @@ class TransactionHistorySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: AppDimens.sectionPadding,
-          child: SectionHeader(
+        Padding(
+          padding: const EdgeInsets.all(AppDimens.paddingMedium),
+          child: const SectionHeader(
             title: AppStrings.transactionHistory,
             showArrow: true,
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 21),
+          padding: EdgeInsets.symmetric(horizontal: AppDimens.paddingMedium.w),
           child: Column(
             children: const [
               TransactionCard(
-                bgColor: AppColors.successBg,
+                bgColor: AppColors.successLight,
                 iconType: 'download',
               ),
-              AppDimens.mediumSpacer,
+              SizedBox(height: AppDimens.spacingMedium),
               TransactionCard(
-                bgColor: AppColors.errorBg,
+                bgColor: AppColors.errorLight,
                 iconType: 'upload',
               ),
             ],
           ),
         ),
-        AppDimens.largeSpacer,
+        SizedBox(height: AppDimens.spacingLarge.h),
       ],
     );
   }
@@ -181,50 +170,56 @@ class PackageHistorySection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 0),
-      decoration: const BoxDecoration(
-        color: AppColors.sectionBg,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 20, bottom: 16, left: 20),
-            child: SectionHeader(title: AppStrings.packageHistory),
+          Padding(
+            padding: EdgeInsets.only(
+              top: AppDimens.paddingLarge.h,
+              bottom: AppDimens.spacingMedium.h,
+              left: AppDimens.paddingLarge.w,
+            ),
+            child: const SectionHeader(title: AppStrings.packageHistory),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 0),
+            padding: EdgeInsets.symmetric(horizontal: 0.w),
             child: ListView.separated(
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
               itemCount: packageDataList.length,
               separatorBuilder: (context, index) => Column(
                 children: [
-                  const SizedBox(height: 6),
+                  SizedBox(height: 6.h),
                   Container(
-                    height: 1,
-                    color: const Color(0xFFE0E0E0),
+                    height: 1.h,
+                    color: AppColors.divider,
                   ),
-                  const SizedBox(height: 5),
+                  SizedBox(height: 5.h),
                 ],
               ),
               itemBuilder: (context, index) {
                 final package = packageDataList[index];
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppDimens.paddingLarge.w,
+                  ),
                   child: DataPlanCard(
-                    providerName: package['name']!,
-                    dataAmount: package['data']!,
-                    validity: package['validity']!,
-                    country: package['country']!,
-                    price: package['price']!,
-                    imagePath: package['image']!,
+                    providerName: package['name'] ?? '',
+                    dataAmount: package['data'] ?? '',
+                    validity: package['validity'] ?? '',
+                    country: package['country'] ?? '',
+                    price: package['price'] ?? '',
+                    imagePath: package['image'] ?? '',
                   ),
                 );
               },
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: AppDimens.spacingLarge.h),
         ],
       ),
     );

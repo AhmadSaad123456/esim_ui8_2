@@ -11,12 +11,12 @@ class SavedCardsDescriptionText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppDimens.savedCardsDescriptionHorizontalPadding.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.pageHorizontalPadding.w),
       child: Text(
         AppStrings.noSavedCardsDescription,
         style: TextStyle(
-          color: AppColors.descriptionTextColor,
-          fontSize: AppDimens.bodyTextSize.sp,
+          color: AppColors.textGray, // Updated
+          fontSize: AppDimens.fontSizeExtraSmall.sp,
           fontFamily: 'Afacad',
         ),
         textAlign: TextAlign.center,

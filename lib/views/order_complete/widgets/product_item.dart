@@ -1,10 +1,9 @@
-// product_item.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:esim_ui8/models/product_model.dart';
 import 'package:esim_ui8/constants/app_colors.dart';
-import 'package:esim_ui8/constants/app_sizes.dart';
+import 'package:esim_ui8/constants/dimens.dart';
 import 'package:esim_ui8/constants/app_text_styles.dart';
 import 'package:esim_ui8/constants/app_fonts.dart';
 
@@ -18,12 +17,12 @@ class ProductItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.cardBorder, width: 1.w),
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius.r),
         color: AppColors.esimCard,
       ),
       padding: EdgeInsets.symmetric(
-        vertical: AppSizes.cardPaddingV.h,
-        horizontal: AppSizes.cardPaddingH.w,
+        vertical: AppDimens.cardPaddingVertical.h,
+        horizontal: AppDimens.cardPaddingHorizontal.w,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -35,12 +34,11 @@ class ProductItem extends StatelessWidget {
                 children: [
                   Image.asset(
                     'assets/images/item_1.png',
-                    width: AppSizes.headerIconSize.w,
-                    height: AppSizes.headerIconSize.h,
+                    width: AppDimens.headerIconSize.w,
+                    height: AppDimens.headerIconSize.h,
                     fit: BoxFit.fill,
                   ),
-
-                  SizedBox(width: AppSizes.spacing4.w),
+                  SizedBox(width: AppDimens.spacing4.w),
                   AutoSizeText(
                     product.networkName,
                     maxLines: 1,
@@ -48,7 +46,7 @@ class ProductItem extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: AppSizes.innerCardSpacing.h),
+              SizedBox(height: AppDimens.innerCardSpacing.h),
               AutoSizeText(
                 product.planDetails,
                 maxLines: 1,
@@ -69,7 +67,7 @@ class ProductItem extends StatelessWidget {
                 maxLines: 1,
                 style: AppTextStyles.productCountryStyle,
               ),
-              SizedBox(height: AppSizes.spacing38.h),
+              SizedBox(height: AppDimens.spacing38.h),
               AutoSizeText(
                 product.price,
                 maxLines: 1,

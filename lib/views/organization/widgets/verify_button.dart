@@ -1,8 +1,8 @@
-// widgets/verify_button.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
+
 class VerifyButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String text;
@@ -24,9 +24,9 @@ class VerifyButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.white,
           foregroundColor: AppColors.textGray,
-          padding: EdgeInsets.symmetric(vertical: AppSizes.spacing16.h),
+          padding: EdgeInsets.symmetric(vertical: AppDimens.spacing16.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+            borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius.r),
             side: const BorderSide(
               color: AppColors.textGray,
               width: 1,

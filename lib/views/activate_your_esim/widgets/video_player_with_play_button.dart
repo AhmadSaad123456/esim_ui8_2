@@ -1,11 +1,18 @@
-// widgets/video_player_with_play_button.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 import '../../../utils/image_utils.dart';
 import '../../../utils/svg_utils.dart';
 
 class VideoPlayerWithPlayButton extends StatelessWidget {
+  // Video-specific dimensions (not suitable for global constants)
+  static const double _videoPlayerWidth = 128.15;
+  static const double _videoPlayerHeight = 269.2;
+  static const double _playButtonSize = 38.0;
+  static const double _playButtonRadius = 19.0;
+  static const double _playIconWidth = 12.5;
+  static const double _playIconHeight = 15.0;
+
   const VideoPlayerWithPlayButton({super.key});
 
   @override
@@ -15,41 +22,41 @@ class VideoPlayerWithPlayButton extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Container(
-            width: AppSizes.videoPlayerWidth.w,
-            height: AppSizes.videoPlayerHeight.h,
+            width: _videoPlayerWidth.w,
+            height: _videoPlayerHeight.h,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizes.detailsCardBorderRadius.r),
+              borderRadius: BorderRadius.circular(AppDimens.radiusL.r),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.35),
-                  offset: Offset(AppSizes.cardShadowOffset, AppSizes.cardShadowBlur),
-                  blurRadius: AppSizes.cardShadowBlur,
-                  spreadRadius: AppSizes.cardShadowSpread,
+                  offset: Offset(AppDimens.cardShadowOffset, AppDimens.cardShadowBlur),
+                  blurRadius: AppDimens.cardShadowBlur,
+                  spreadRadius: AppDimens.cardShadowSpread,
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppSizes.detailsCardBorderRadius.r),
+              borderRadius: BorderRadius.circular(AppDimens.radiusL.r),
               child: ImageUtils.safeImage(
                 'assets/images/iphone.png',
-                AppSizes.videoPlayerWidth.w,
-                AppSizes.videoPlayerHeight.h,
+                _videoPlayerWidth.w,
+                _videoPlayerHeight.h,
               ),
             ),
           ),
           Container(
-            width: AppSizes.playButtonSize.w,
-            height: AppSizes.playButtonSize.h,
+            width: _playButtonSize.w,
+            height: _playButtonSize.h,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(AppSizes.playButtonRadius.r),
+              borderRadius: BorderRadius.circular(_playButtonRadius.r),
             ),
             clipBehavior: Clip.antiAlias,
             child: Center(
               child: SvgUtils.safeSvg(
                 'assets/images/start.svg',
-                12.5.w,
-                15.h,
+                _playIconWidth.w,
+                _playIconHeight.h,
                 fallbackIcon: Icons.play_arrow,
               ),
             ),

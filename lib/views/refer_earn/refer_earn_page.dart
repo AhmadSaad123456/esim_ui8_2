@@ -30,6 +30,12 @@ class ReferEarnState extends State<ReferEarn> {
     );
   }
 
+  @override
+  void dispose() {
+    _referralCodeController.dispose();
+    super.dispose();
+  }
+
   Widget _buildMainContent() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppDimens.paddingMedium),
@@ -40,8 +46,8 @@ class ReferEarnState extends State<ReferEarn> {
             AppStrings.referralOffer,
             style: TextStyle(
               fontFamily: 'Afacad',
-              color: AppColors.subTextColor,
-              fontSize: AppDimens.textSizeLarge,
+              color: Colors.black,
+              fontSize: AppDimens.fontSizeMedium.sp,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -55,7 +61,7 @@ class ReferEarnState extends State<ReferEarn> {
             style: TextStyle(
               fontFamily: 'Afacad',
               color: AppColors.textColor,
-              fontSize: AppDimens.textSizeLarge,
+              fontSize: AppDimens.fontSizeMedium.sp,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -65,7 +71,7 @@ class ReferEarnState extends State<ReferEarn> {
             style: TextStyle(
               fontFamily: 'Afacad',
               color: AppColors.subTextColor,
-              fontSize: AppDimens.textSizeSmall,
+              fontSize: AppDimens.fontSizeSmall.sp,
             ),
           ),
           SizedBox(height: AppDimens.spacingLarge),
@@ -76,7 +82,7 @@ class ReferEarnState extends State<ReferEarn> {
               style: TextStyle(
                 fontFamily: 'Afacad',
                 color: AppColors.textColor,
-                fontSize: AppDimens.textSizeMedium,
+                fontSize: AppDimens.fontSizeExtraSmall.sp,
               ),
             ),
           ),
@@ -112,6 +118,7 @@ class ReferEarnState extends State<ReferEarn> {
           children: [
             SizedBox(height: AppDimens.screenTopPadding),
             _buildMainContent(),
+            SizedBox(height: 30),
             const DividerWithText(),
             SizedBox(height: AppDimens.spacingSmall),
             SocialIconsRow(

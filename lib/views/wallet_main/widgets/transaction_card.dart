@@ -19,13 +19,13 @@ class TransactionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12.r),
+      borderRadius: BorderRadius.circular(AppDimens.cardRadius.r),
       clipBehavior: Clip.antiAlias,
       child: Container(
         color: bgColor,
         padding: EdgeInsets.symmetric(
-          horizontal: AppDimens.cardPadding.horizontal,
-          vertical: 8.h,
+          horizontal: AppDimens.paddingMedium.w,
+          vertical: AppDimens.paddingSmall.h,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -36,11 +36,10 @@ class TransactionCard extends StatelessWidget {
                   iconType == 'download'
                       ? 'assets/images/arrow_1.svg'
                       : 'assets/images/arrow_2.svg',
-                  width: 18.w,
-                  height: 18.h,
+                  width: AppDimens.iconSizeMedium.w,
+                  height: AppDimens.iconSizeMedium.h,
                 ),
-                SizedBox(width: 10.w),
-                AppDimens.smallSpacer,
+                SizedBox(width: AppDimens.spacingMediumSmall.w),
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,18 +48,18 @@ class TransactionCard extends StatelessWidget {
                       AppStrings.standardCharter,
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: AppDimens.fontSizeSmall.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.cardText,
+                        color: AppColors.textPrimary,
                       ),
                     ),
-                    SizedBox(height: 4.h),
+                    SizedBox(height: AppDimens.spacingXSmall.h),
                     AutoSizeText(
                       AppStrings.transactionDate,
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 14.sp,
-                        color: AppColors.secondaryText,
+                        fontSize: AppDimens.fontSizeSmall.sp,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -71,9 +70,9 @@ class TransactionCard extends StatelessWidget {
               AppStrings.transactionAmount,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: AppDimens.fontSizeMediumSmall.sp,
                 fontWeight: FontWeight.w500,
-                color: AppColors.cardText,
+                color: AppColors.textPrimary,
               ),
             ),
           ],

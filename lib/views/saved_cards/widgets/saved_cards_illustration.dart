@@ -10,23 +10,23 @@ class SavedCardsIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: AppDimens.savedCardsIllustrationBottomMargin.h),
+      margin: EdgeInsets.only(bottom: AppDimens.spacing32.h), // Updated
       child: Center(
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppDimens.zeroRadius),
+          borderRadius: BorderRadius.circular(0), // Zero radius
           child: Stack(
             alignment: Alignment.center,
             children: [
               Image.asset(
                 AppAssets.background1,
-                width: AppDimens.illustrationBackgroundWidth.w,
-                height: AppDimens.illustrationBackgroundHeight.h,
+                width: AppDimens.backgroundWidth.w, // Updated
+                height: AppDimens.backgroundHeight.h, // Updated
                 fit: BoxFit.contain,
               ),
               Image.asset(
                 AppAssets.woman,
-                width: AppDimens.illustrationWomanWidth.w,
-                height: AppDimens.illustrationWomanHeight.h,
+                width: AppDimens.womanWidth.w, // Updated
+                height: AppDimens.womanHeight.h, // Updated
                 fit: BoxFit.contain,
               ),
             ],

@@ -1,12 +1,11 @@
-// data_usage_card_widget.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_fonts.dart';
+import '../../../constants/dimens.dart';
 import '../../../utils/image_utils.dart';
 import 'data_remaining_widget.dart';
 
@@ -17,16 +16,16 @@ class DataUsageCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
       ),
       color: AppColors.countryCardBackground,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSizes.paddingLarge.h),
+        padding: EdgeInsets.symmetric(vertical: AppDimens.spaceL.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSizes.smallPadding.w),
+              padding: EdgeInsets.symmetric(horizontal: AppDimens.spaceS.w),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -34,18 +33,18 @@ class DataUsageCardWidget extends StatelessWidget {
                     children: [
                       ImageUtils.safeImage(
                         AppAssets.item2,
-                        AppSizes.headerIconSize.w,
-                        AppSizes.headerIconSize.h,
+                        AppDimens.iconSizeM.w,
+                        AppDimens.iconSizeM.h,
                         fallbackIcon: Icons.signal_cellular_alt,
                       ),
-                      SizedBox(width: AppSizes.smallPadding.w),
+                      SizedBox(width: AppDimens.spaceS.w),
                       AutoSizeText(
                         AppStrings.dataUsage,
                         maxLines: 1,
                         style: TextStyle(
                           fontFamily: AppFonts.primary,
                           color: AppColors.textGray,
-                          fontSize: 14.sp, // Responsive font
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -57,18 +56,18 @@ class DataUsageCardWidget extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.primary,
                       color: AppColors.textGray,
-                      fontSize: 16.sp, // Responsive font
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: AppSizes.mediumPadding.h),
+            SizedBox(height: AppDimens.spaceM.h),
             Padding(
               padding: EdgeInsets.only(
-                right: AppSizes.spacing32.w,
-                left: AppSizes.smallPadding.w,
+                right: AppDimens.spaceXL.w,
+                left: AppDimens.spaceS.w,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -83,7 +82,7 @@ class DataUsageCardWidget extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppFonts.primary,
                             color: AppColors.textGray,
-                            fontSize: 14.sp, // Responsive font
+                            fontSize: 14.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -92,7 +91,7 @@ class DataUsageCardWidget extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppFonts.primary,
                             color: AppColors.textGray,
-                            fontSize: 12.sp, // Responsive font
+                            fontSize: 12.sp,
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -110,7 +109,7 @@ class DataUsageCardWidget extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: AppFonts.primary,
                           color: AppColors.textGray,
-                          fontSize: 16.sp, // Responsive font
+                          fontSize: 16.sp,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -119,7 +118,7 @@ class DataUsageCardWidget extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: AppSizes.spacing35.h),
+            SizedBox(height: AppDimens.spacing35.h),
             Align(
               alignment: Alignment.bottomCenter,
               child: DataRemainingWidget(

@@ -1,17 +1,15 @@
-import 'dart:ui';
 import 'filter_data_model.dart';
 import 'destination_model.dart';
 import 'country_model.dart';
 import 'plan_model.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_assets.dart';
+import '../constants/app_strings.dart';
 
 class DummyData {
-  // Centralized path constants
   static const String _imagePath = 'assets/images/';
   static const String _flagPath = '${_imagePath}flags/';
 
-  // Reusable country definitions
   static const List<Country> _europeanCountries = [
     Country(name: 'Germany', flag: '${_flagPath}germany.svg'),
     Country(name: 'France', flag: '${_flagPath}france.svg'),
@@ -28,7 +26,6 @@ class DummyData {
     Country(name: 'Australia', flag: '${_flagPath}australia.svg'),
   ];
 
-  // Filter data with grouped constants
   static const List<FilterData> filterDataList = [
     FilterData(
       destinations: [
@@ -61,54 +58,45 @@ class DummyData {
     ),
   ];
 
-  // Global plans with shared properties
   static final List<PlanModel> globalPlans = [
     _buildPlan(
-      provider: 'Airtel',
-      country: 'America',
+      provider: AppStrings.networkAirtel,
+      country: AppStrings.countryAmerica,
       image: AppAssets.item1,
-      color: AppColors.esimCard,
     ),
     _buildPlan(
-      provider: 'T.Mobile',
-      country: 'Bahrain',
+      provider: AppStrings.networkTMobile,
+      country: AppStrings.countryBahrain,
       image: AppAssets.item2,
-      color: const Color(0xFFD6F2E5),
     ),
     _buildPlan(
-      provider: 'Telstra',
-      country: 'USA',
+      provider: AppStrings.networkTelstra,
+      country: AppStrings.countryUSA,
       image: AppAssets.item3,
-      color: const Color(0xFFF9E1D9),
     ),
     _buildPlan(
-      provider: 'Vodafone',
-      country: 'Romania',
+      provider: AppStrings.networkVodafone,
+      country: AppStrings.countryRomania,
       image: AppAssets.item4,
-      color: const Color(0xFFE5D8F0),
     ),
     _buildPlan(
-      provider: 'opts',
-      country: 'America',
+      provider: AppStrings.networkOpts,
+      country: AppStrings.countryAmerica,
       image: AppAssets.item5,
-      color: const Color(0xFFF7F3E6),
     ),
   ];
 
-  // Helper method for plan creation
   static PlanModel _buildPlan({
     required String provider,
     required String country,
     required String image,
-    required Color color,
   }) {
     return PlanModel(
       provider: provider,
       country: country,
-      dataInfo: '3GB/60min',
-      validity: 'Valid for 24 Days',
-      price: r'$53.3',
-      color: color,
+      dataInfo: AppStrings.plan3GB60min,
+      validity: AppStrings.validity,
+      price: AppStrings.price53_3,
       image: image,
     );
   }

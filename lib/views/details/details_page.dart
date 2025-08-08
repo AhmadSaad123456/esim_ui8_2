@@ -1,17 +1,14 @@
-// lib/views/home_screen/esim_details.dart
-
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-
 import '../../constants/app_assets.dart';
 import '../../constants/app_colors.dart';
-import '../../constants/app_sizes.dart';
 import '../../constants/app_strings.dart';
 import '../../constants/app_fonts.dart';
+import '../../constants/dimens.dart';
 import '../../utils/image_utils.dart';
-
+import '../nested_screen_scaffold/nested_screen_scaffold.dart';
 import '../widgets/menu_scaffold.dart';
 import 'widgets/airtel_card_widget.dart';
 import 'widgets/data_usage_card_widget.dart';
@@ -52,72 +49,82 @@ class EsimDetailsState extends State<EsimDetails> {
   Widget build(BuildContext context) {
     return MenuScaffold(
       backgroundColor: AppColors.backgroundLight,
-      child: Container(
-        width: double.infinity,
-        color: AppColors.backgroundLight,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Use Builder so context.toggleMenu is available
-            Builder(builder: (innerContext) {
-              return AppHeaderMain(
-                onProfileTap: innerContext.toggleMenu!,
-                userName: AppStrings.jhonHead,
-                balance: AppStrings.examplePrice,
-              );
-            }),
-            SizedBox(height: 20.h),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: AppSizes.spacingMediumSmall.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AirtelCardWidget(
-                      onMoreDetailsPressed: () => debugPrint('More details pressed'),
-                    ),
-                    SizedBox(height: 20.h),
-                    MyPackageCardWidget(
-                      onActivePressed: () => debugPrint('Active pressed'),
-                    ),
-                    SizedBox(height: AppSizes.paddingMedium.h),
-                    const DataUsageCardWidget(),
-                    SizedBox(height: AppSizes.paddingMedium.h),
-                    AutoSizeText(
-                      AppStrings.morePackage,
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontFamily: AppFonts.primary,
-                        color: AppColors.textPrimary,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
+      child: NestedScreenScaffold(
+        backgroundColor: AppColors.backgroundLight,
+        // REMOVED SAFE AREA PARAMETERS
+        toolbarPadding:
+        EdgeInsets.symmetric(horizontal: AppDimens.marginHorizontal.w),
+        trailing: Builder(
+          builder: (innerCtx) => GestureDetector(
+            onTap: innerCtx.toggleMenu!,
+            child: AppHeaderMain(
+              onProfileTap: () => innerCtx.toggleMenu!(),
+              userName: AppStrings.jhonHead,
+              balance: AppStrings.examplePrice,
+            ),
+          ),
+        ),
+        child: Padding(
+          padding:
+          EdgeInsets.symmetric(horizontal: AppDimens.spacingMediumSmall.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 20.h),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AirtelCardWidget(
+                        onMoreDetailsPressed: () =>
+                            debugPrint('More details pressed'),
                       ),
-                    ),
-                    SizedBox(height: AppSizes.mediumSpacing.h),
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: packages.length,
-                      separatorBuilder: (_, __) => SizedBox(height: AppSizes.paddingMedium.h),
-                      itemBuilder: (context, index) {
-                        final package = packages[index];
-                        return PackageItemWidget(
-                          icon: package['icon'],
-                          title: package['title'],
-                          data: package['data'],
-                          validity: package['validity'],
-                          country: package['country'],
-                          price: package['price'],
-                          color: package['color'],
-                        );
-                      },
-                    ),
-                    SizedBox(height: 40.h),
-                  ],
+                      SizedBox(height: 20.h),
+                      MyPackageCardWidget(
+                        onActivePressed: () =>
+                            debugPrint('Active pressed'),
+                      ),
+                      SizedBox(height: AppDimens.spaceM.h),
+                      const DataUsageCardWidget(),
+                      SizedBox(height: AppDimens.spaceM.h),
+                      AutoSizeText(
+                        AppStrings.morePackage,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontFamily: AppFonts.primary,
+                          color: AppColors.textPrimary,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: AppDimens.spacing18.h),
+                      ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: packages.length,
+                        separatorBuilder: (_, __) =>
+                            SizedBox(height: AppDimens.spaceM.h),
+                        itemBuilder: (ctx, index) {
+                          final pkg = packages[index];
+                          return PackageItemWidget(
+                            icon: pkg['icon'] as String,
+                            title: pkg['title'] as String,
+                            data: pkg['data'] as String,
+                            validity: pkg['validity'] as String,
+                            country: pkg['country'] as String,
+                            price: pkg['price'] as String,
+                            color: pkg['color'] as Color,
+                          );
+                        },
+                      ),
+                      SizedBox(height: 40.h),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

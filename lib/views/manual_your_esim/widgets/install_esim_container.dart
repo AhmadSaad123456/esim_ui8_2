@@ -1,10 +1,11 @@
+// install_esim_container.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_fonts.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 import '../../../constants/app_strings.dart';
 import 'info_row.dart';
 
@@ -16,8 +17,8 @@ class InstallEsimContainer extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.symmetric(
-        vertical: AppSizes.spacing15.h,
-        horizontal: AppSizes.paddingPageHorizontal.w,
+        vertical: AppDimens.spacing15.h,
+        horizontal: AppDimens.pageHorizontalPadding.w,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,8 +27,8 @@ class InstallEsimContainer extends StatelessWidget {
             AppStrings.installESimTitle,
             style: TextStyle(
               fontFamily: AppFonts.afacad,
-              color: AppColors.warningTextColor,
-              fontSize: AppSizes.fontSizeLarge.sp,
+              color: AppColors.textDark,
+              fontSize: AppDimens.fontSizeL.sp,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.4.sp,
               height: 1.1,
@@ -35,15 +36,15 @@ class InstallEsimContainer extends StatelessWidget {
             maxLines: 1,
             presetFontSizes: [18, 17, 16].map((e) => e.sp).toList(),
           ),
-          SizedBox(height: AppSizes.spacingSmall22.h),
+          SizedBox(height: AppDimens.spacing22.h),
           Container(
             width: double.infinity,
             height: 160.h,
             decoration: BoxDecoration(
               color: AppColors.esimCardBackground,
-              borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius22.r),
+              borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
             ),
-            padding: EdgeInsets.all(AppSizes.spacing15.r),
+            padding: EdgeInsets.all(AppDimens.spacing15.r),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,

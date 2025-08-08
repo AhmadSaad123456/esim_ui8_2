@@ -1,10 +1,9 @@
-// package_item_widget.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_fonts.dart';
+import '../../../constants/dimens.dart';
 import '../../../utils/image_utils.dart';
 
 class PackageItemWidget extends StatelessWidget {
@@ -31,12 +30,12 @@ class PackageItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
         side: BorderSide(color: AppColors.cardBorder, width: 1.w),
       ),
       color: color,
       child: Padding(
-        padding: EdgeInsets.all(AppSizes.paddingMedium.w),
+        padding: EdgeInsets.all(AppDimens.spaceM.w),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -47,24 +46,24 @@ class PackageItemWidget extends StatelessWidget {
                   children: [
                     ImageUtils.safeImage(
                       icon,
-                      AppSizes.headerIconSize.w,
-                      AppSizes.headerIconSize.h,
+                      AppDimens.iconSizeM.w,
+                      AppDimens.iconSizeM.h,
                       fallbackIcon: Icons.signal_cellular_alt,
                     ),
-                    SizedBox(width: AppSizes.smallPadding.w),
+                    SizedBox(width: AppDimens.spaceS.w),
                     AutoSizeText(
                       title,
                       maxLines: 1,
                       style: TextStyle(
                         fontFamily: AppFonts.primary,
                         color: AppColors.textGray,
-                        fontSize: 14.sp, // Responsive font
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: AppSizes.innerCardSpacing.h),
+                SizedBox(height: AppDimens.innerCardSpacing.h),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -74,7 +73,7 @@ class PackageItemWidget extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.primary,
                         color: AppColors.textGray,
-                        fontSize: 14.sp, // Responsive font
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -84,7 +83,7 @@ class PackageItemWidget extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.primary,
                         color: AppColors.textGray,
-                        fontSize: 12.sp, // Responsive font
+                        fontSize: 12.sp,
                       ),
                     ),
                   ],
@@ -100,18 +99,18 @@ class PackageItemWidget extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.primary,
                     color: AppColors.textGray,
-                    fontSize: 16.sp, // Responsive font
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: AppSizes.spacing38.h),
+                SizedBox(height: AppDimens.spacing38.h),
                 AutoSizeText(
                   price,
                   maxLines: 1,
                   style: TextStyle(
                     fontFamily: AppFonts.primary,
                     color: AppColors.textGray,
-                    fontSize: 24.sp, // Responsive font
+                    fontSize: 24.sp,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

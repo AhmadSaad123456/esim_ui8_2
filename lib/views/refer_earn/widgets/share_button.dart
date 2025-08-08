@@ -25,7 +25,7 @@ class ShareButton extends StatelessWidget {
         style: TextStyle(
           fontFamily: 'Afacad',
           color: AppColors.white,
-          fontSize: AppDimens.textSizeLarge,
+          fontSize: AppDimens.fontSizeMedium.sp,
           fontWeight: FontWeight.bold,
         ),
       ),

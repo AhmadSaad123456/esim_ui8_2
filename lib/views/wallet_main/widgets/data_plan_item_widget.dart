@@ -26,9 +26,9 @@ class DataPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 70, // Reverted to original fixed height
+      height: 70.h, // Fixed height with .h extension
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h), // Responsive padding
         child: Row(
           children: [
             // Provider Info
@@ -37,24 +37,24 @@ class DataPlanCard extends StatelessWidget {
                 children: [
                   // Provider Icon with error handling
                   Container(
-                    width: 38,
-                    height: 38,
+                    width: 38.w,
+                    height: 38.h,
                     decoration: BoxDecoration(
                       color: const Color(0xFFEFEFEF),
-                      borderRadius: BorderRadius.circular(19),
+                      borderRadius: BorderRadius.circular(19.r),
                     ),
                     alignment: Alignment.center,
                     child: Image.asset(
                       imagePath,
-                      width: 32,
-                      height: 32,
+                      width: 32.w,
+                      height: 32.h,
                       fit: BoxFit.fill,
                       errorBuilder: (context, error, stackTrace) =>
                       const Icon(Icons.public, size: 20),
                     ),
                   ),
 
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8.w),
 
                   // Plan Details
                   Expanded(
@@ -72,7 +72,7 @@ class DataPlanCard extends StatelessWidget {
                             color: const Color(0xFF464646),
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        SizedBox(height: 2.h),
                         AutoSizeText(
                           "$dataAmount  :  $validity",
                           maxLines: 1,
@@ -105,7 +105,7 @@ class DataPlanCard extends StatelessWidget {
                     color: const Color(0xFF262626),
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2.h),
                 AutoSizeText(
                   price,
                   maxLines: 1,

@@ -147,7 +147,7 @@ class MainScreenMenu extends StatelessWidget {
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => const Languages()));
       }),
       _menuItemWithDivider("assets/images/I8.svg", "USD \$", onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirmoneyMembership()));
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirmoneyMembershipPage()));
       }),
       _menuItemWithDivider("assets/images/I9.svg", "Contact Us", onTap: () {
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ContactUs()));

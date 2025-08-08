@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
+
 class VideoPlayer extends StatelessWidget {
   const VideoPlayer({super.key});
 
@@ -14,10 +15,10 @@ class VideoPlayer extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Container(
-            width: AppSizes.videoPlayerWidth.w,
-            height: AppSizes.videoPlayerHeight.h,
+            width: AppDimens.videoPlayerWidth.w,
+            height: AppDimens.videoPlayerHeight.h,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizes.spacing16.r),
+              borderRadius: BorderRadius.circular(AppDimens.spacing16.r),
               image: const DecorationImage(
                 image: AssetImage(AppAssets.iphone),
                 fit: BoxFit.contain,
@@ -25,26 +26,26 @@ class VideoPlayer extends StatelessWidget {
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.35),
-                  offset: const Offset(AppSizes.cardShadowOffset, 15),
-                  blurRadius: AppSizes.cardShadowBlur,
-                  spreadRadius: AppSizes.cardShadowSpread,
+                  offset: const Offset(AppDimens.cardShadowOffset, 15),
+                  blurRadius: AppDimens.cardShadowBlur,
+                  spreadRadius: AppDimens.cardShadowSpread,
                 ),
               ],
             ),
           ),
           Container(
-            width: AppSizes.playButtonSize.w,
-            height: AppSizes.playButtonSize.h,
+            width: AppDimens.playButtonSize.w,
+            height: AppDimens.playButtonSize.h,
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.playButtonRadius.r),
+              borderRadius: BorderRadius.circular(AppDimens.playButtonRadius.r),
             ),
             clipBehavior: Clip.antiAlias,
             child: Center(
               child: SvgPicture.asset(
                 AppAssets.start,
-                width: AppSizes.playIconSize.w,
-                height: AppSizes.spacing15.h,
+                width: AppDimens.playIconSize.w,
+                height: AppDimens.spacing15.h,
               ),
             ),
           )

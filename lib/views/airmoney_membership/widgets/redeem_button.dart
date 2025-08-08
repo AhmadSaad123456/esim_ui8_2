@@ -1,9 +1,8 @@
-// redeem_button.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_strings.dart' show AppStrings;
+import '../../../constants/dimens.dart';
 
 class RedeemButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -17,16 +16,16 @@ class RedeemButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.marginHorizontal.w,
-        vertical: AppSizes.marginVertical.h,
+        horizontal: AppDimens.marginHorizontal.w,
+        vertical: AppDimens.marginVertical.h,
       ),
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryColor,
-          minimumSize: Size(double.infinity, AppSizes.buttonHeight.h),
+          backgroundColor: AppColors.primary,
+          minimumSize: Size(double.infinity, AppDimens.buttonHeight.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+            borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
           ),
         ),
         child: Text(
@@ -34,7 +33,7 @@ class RedeemButton extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Afacad',
             color: Colors.white,
-            fontSize: AppSizes.fontSizeLarge.sp,
+            fontSize: AppDimens.fontSizeL.sp,
             fontWeight: FontWeight.bold,
           ),
         ),

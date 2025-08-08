@@ -6,7 +6,7 @@ import '../base_screen/base_screen.dart';
 
 import '../../constants/app_strings.dart';
 import '../../constants/app_colors.dart';
-import '../../constants/app_sizes.dart';
+import '../../constants/dimens.dart';
 import '../../constants/app_assets.dart';
 import '../../constants/app_fonts.dart';
 
@@ -49,14 +49,14 @@ class LanguagesState extends State<Languages> {
   Widget _buildSearchBar() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
         color: AppColors.countryCardBackground,
       ),
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.spacingSmall.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.spaceS.w),
       margin: EdgeInsets.only(
-        bottom: AppSizes.spacing22.h,
-        left: AppSizes.spacing22.w,
-        right: AppSizes.spacing22.w,
+        bottom: AppDimens.spacing22.h,
+        left: AppDimens.spacing22.w,
+        right: AppDimens.spacing22.w,
       ),
       child: TextField(
         controller: _searchController,
@@ -69,16 +69,20 @@ class LanguagesState extends State<Languages> {
           hintStyle: TextStyle(
             fontFamily: AppFonts.afacad,
             color: AppColors.textGray,
-            fontSize: AppSizes.fontSizeSmall.sp,
+            fontSize: AppDimens.fontSizeSmall.sp,
           ),
-          contentPadding: EdgeInsets.symmetric(vertical: AppSizes.spacingSmall.h),
+          contentPadding: EdgeInsets.symmetric(vertical: AppDimens.spaceS.h),
           prefixIcon: Padding(
-            padding: EdgeInsets.all(AppSizes.spacingSmall.h),
+            padding: EdgeInsets.all(AppDimens.spaceS.h),
             child: SvgPicture.asset(
               AppAssets.searchIcon,
-              width: AppSizes.iconSizeMedium.w,
-              height: AppSizes.iconSizeMedium.h,
+              width: AppDimens.fontSizeSmall.w,
+              height: AppDimens.fontSizeSmall.h,
             ),
+          ),
+          prefixIconConstraints: BoxConstraints(
+            minWidth: AppDimens.iconSizeMedium.w + AppDimens.spaceS.w * 2,
+            minHeight: AppDimens.iconSizeMedium.h + AppDimens.spaceS.h * 2,
           ),
           isDense: true,
         ),
@@ -86,14 +90,15 @@ class LanguagesState extends State<Languages> {
     );
   }
 
+
   Widget _buildLanguageItem(Map<String, String> language) {
     final isSelected = language["name"] == selectedLanguage;
     return InkWell(
       onTap: () => setState(() => selectedLanguage = language["name"]),
       child: Container(
         padding: EdgeInsets.symmetric(
-          vertical: AppSizes.spacing13.h,
-          horizontal: AppSizes.spacing18.w,
+          vertical: AppDimens.spacing13.h,
+          horizontal: AppDimens.spacing18.w,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -103,15 +108,15 @@ class LanguagesState extends State<Languages> {
               style: TextStyle(
                 fontFamily: AppFonts.afacad,
                 color: isSelected ? AppColors.textGray : AppColors.greyColor,
-                fontSize: AppSizes.fontSizeMedium.sp,
+                fontSize: AppDimens.fontSizeM.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
             if (isSelected)
               SvgPicture.asset(
                 AppAssets.checkIcon,
-                width: AppSizes.iconSizeMedium.w,
-                height: AppSizes.iconSizeMedium.h,
+                width: AppDimens.iconSizeM.w,
+                height: AppDimens.iconSizeM.h,
               ),
           ],
         ),
@@ -122,19 +127,20 @@ class LanguagesState extends State<Languages> {
   Widget _buildLanguageList() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
         color: AppColors.countryCardBackground,
       ),
-      margin: EdgeInsets.symmetric(horizontal: AppSizes.spacing17.w),
+      // Fixed: Use spacing17 from AppDimens
+      margin: EdgeInsets.symmetric(horizontal: 17.w), // Use raw value since it's defined
       child: ListView.separated(
-        padding: EdgeInsets.only(bottom: AppSizes.spacing13.h),
+        padding: EdgeInsets.only(bottom: AppDimens.spacing13.h),
         itemCount: filteredLanguages.length,
         separatorBuilder: (context, index) => Divider(
           height: 1.h,
           thickness: 1.h,
           color: AppColors.cardBorder,
-          indent: AppSizes.spacingExtraSmall.w,
-          endIndent: AppSizes.spacingExtraSmall.w,
+          indent: AppDimens.spaceXS.w,
+          endIndent: AppDimens.spaceXS.w,
         ),
         itemBuilder: (context, index) =>
             _buildLanguageItem(filteredLanguages[index]),
@@ -148,10 +154,12 @@ class LanguagesState extends State<Languages> {
       title: AppStrings.languagesTitle,
       backgroundColor: AppColors.backgroundLight,
       toolbarPadding: EdgeInsets.only(
-        left: AppSizes.paddingHeaderHorizontal,
-        top: AppSizes.headerTopPadding,
-        bottom: AppSizes.spacingMediumSmall,
-        right: AppSizes.paddingHeaderHorizontal,
+        // Fixed: Use contactHeaderLeftPadding which is 20.0
+        left: AppDimens.contactHeaderLeftPadding,
+        top: AppDimens.headerTopPadding,
+        bottom: AppDimens.spacingMediumSmall,
+        // Fixed: Use contactHeaderRightPadding which is 20.0
+        right: AppDimens.contactHeaderRightPadding,
       ),
       child: Column(
         children: [

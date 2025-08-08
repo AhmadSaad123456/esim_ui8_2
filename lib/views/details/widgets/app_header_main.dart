@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_fonts.dart';
+import '../../../constants/dimens.dart';
 import '../../../utils/image_utils.dart';
 import '../../../utils/svg_utils.dart';
 
@@ -24,13 +24,12 @@ class AppHeaderMain extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.marginHorizontal.w,
+        horizontal: AppDimens.marginHorizontal.w,
         vertical: 16.h,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Profile section with tap handler
           GestureDetector(
             onTap: onProfileTap,
             child: Row(

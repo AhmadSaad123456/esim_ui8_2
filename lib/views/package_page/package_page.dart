@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../constants/app_sizes.dart';
+import '../../constants/dimens.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_strings.dart';
 import '../details/widgets/app_header_main.dart';
@@ -24,27 +24,26 @@ class _PackagePageState extends State<PackagePage> {
       backgroundColor: AppColors.backgroundLight,
       child: Column(
         children: [
-          // Scrollable content
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.only(bottom: AppSizes.spacing30.h),
+              padding: EdgeInsets.only(bottom: AppDimens.spacing30.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(
-                        horizontal: 0.w, vertical: 12.h),
+                        horizontal: 0.w, vertical: 0.h),
                     child: AppHeaderMain(
                       onProfileTap: context.toggleMenu,
                       userName: AppStrings.jhonHead,
                       balance: AppStrings.demoBalance,
                     ),
                   ),
-                  SizedBox(height: AppSizes.spacing32.h),
+                  SizedBox(height: AppDimens.spacingSmall.h),
                   const InstallationGuideSection(),
-                  SizedBox(height: AppSizes.spacing24.h),
+                  SizedBox(height: AppDimens.spacing24.h),
                   const InstructionCardsSection(),
-                  SizedBox(height: AppSizes.spacing10.h),
+                  SizedBox(height: AppDimens.spacing10.h),
                   const SupportSection(),
                 ],
               ),

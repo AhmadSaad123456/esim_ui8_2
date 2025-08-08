@@ -1,12 +1,11 @@
-// airtel_card_widget.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_fonts.dart';
+import '../../../constants/dimens.dart';
 import '../../../utils/image_utils.dart';
 
 class AirtelCardWidget extends StatelessWidget {
@@ -21,14 +20,14 @@ class AirtelCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.detailsCardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.radiusL.r),
         side: BorderSide(color: AppColors.cardBorder, width: 1.w),
       ),
       color: AppColors.esimCard,
       child: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: AppSizes.paddingMedium.h,
-          horizontal: AppSizes.paddingLarge.w,
+          vertical: AppDimens.spaceM.h,
+          horizontal: AppDimens.spaceL.w,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,11 +39,11 @@ class AirtelCardWidget extends StatelessWidget {
                   children: [
                     ImageUtils.safeImage(
                       AppAssets.item1,
-                      AppSizes.headerIconSize.w,
-                      AppSizes.headerIconSize.h,
+                      AppDimens.iconSizeM.w,
+                      AppDimens.iconSizeM.h,
                       fallbackIcon: Icons.signal_cellular_alt,
                     ),
-                    SizedBox(width: AppSizes.smallPadding.w),
+                    SizedBox(width: AppDimens.spaceS.w),
                     AutoSizeText(
                       AppStrings.providerName,
                       maxLines: 1,
@@ -70,7 +69,7 @@ class AirtelCardWidget extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: AppSizes.spacingMediumSmall.h),
+            SizedBox(height: AppDimens.spacingMediumSmall.h),
             Row(
               children: [
                 Expanded(
@@ -116,11 +115,10 @@ class AirtelCardWidget extends StatelessWidget {
                     AutoSizeText(
                       AppStrings.examplePrice,
                       maxLines: 1,
-                      minFontSize: 40, // Ensure text scales down on small screens
                       style: TextStyle(
                         fontFamily: AppFonts.primary,
                         color: AppColors.textGray,
-                        fontSize: 48.sp, // Reduced from 48.sp
+                        fontSize: 48.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -128,7 +126,7 @@ class AirtelCardWidget extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: AppSizes.paddingMedium.h),
+            SizedBox(height: AppDimens.spaceM.h),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton(
@@ -136,9 +134,9 @@ class AirtelCardWidget extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: AppColors.textGray, width: 1.w),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+                    borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
                   ),
-                  padding: EdgeInsets.symmetric(vertical: AppSizes.spacingMediumSmall.h),
+                  padding: EdgeInsets.symmetric(vertical: AppDimens.spacingMediumSmall.h),
                 ),
                 child: AutoSizeText(
                   AppStrings.moreDetails,

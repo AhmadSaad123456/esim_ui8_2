@@ -1,12 +1,11 @@
-// my_package_card_widget.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_fonts.dart';
+import '../../../constants/dimens.dart';
 import '../../../utils/image_utils.dart';
 
 class MyPackageCardWidget extends StatelessWidget {
@@ -21,11 +20,11 @@ class MyPackageCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
       ),
       color: AppColors.countryCardBackground,
       child: Padding(
-        padding: EdgeInsets.all(AppSizes.mediumPadding.w),
+        padding: EdgeInsets.all(AppDimens.spaceM.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -33,24 +32,24 @@ class MyPackageCardWidget extends StatelessWidget {
               children: [
                 ImageUtils.safeImage(
                   AppAssets.item2,
-                  AppSizes.headerIconSize.w,
-                  AppSizes.headerIconSize.h,
+                  AppDimens.iconSizeM.w,
+                  AppDimens.iconSizeM.h,
                   fallbackIcon: Icons.signal_cellular_alt,
                 ),
-                SizedBox(width: AppSizes.smallPadding.w),
+                SizedBox(width: AppDimens.spaceS.w),
                 AutoSizeText(
                   AppStrings.myPackage,
                   maxLines: 1,
                   style: TextStyle(
                     fontFamily: AppFonts.primary,
                     color: AppColors.textGray,
-                    fontSize: 14.sp, // Responsive font
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: AppSizes.spacing21.h),
+            SizedBox(height: AppDimens.spacing21.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -63,7 +62,7 @@ class MyPackageCardWidget extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.primary,
                         color: AppColors.textGray,
-                        fontSize: 14.sp, // Responsive font
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -73,7 +72,7 @@ class MyPackageCardWidget extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.primary,
                         color: AppColors.textGray,
-                        fontSize: 12.sp, // Responsive font
+                        fontSize: 12.sp,
                       ),
                     ),
                   ],
@@ -81,13 +80,13 @@ class MyPackageCardWidget extends StatelessWidget {
                 OutlinedButton(
                   onPressed: onActivePressed,
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: AppColors.primaryColor, width: 1.w),
+                    side: BorderSide(color: AppColors.primary, width: 1.w),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     padding: EdgeInsets.symmetric(
-                      horizontal: AppSizes.spacingMediumSmall.w,
-                      vertical: AppSizes.smallPadding.h,
+                      horizontal: AppDimens.spacingMediumSmall.w,
+                      vertical: AppDimens.spaceS.h,
                     ),
                   ),
                   child: AutoSizeText(
@@ -95,8 +94,8 @@ class MyPackageCardWidget extends StatelessWidget {
                     maxLines: 1,
                     style: TextStyle(
                       fontFamily: AppFonts.primary,
-                      color: AppColors.primaryColor,
-                      fontSize: 14.sp, // Responsive font
+                      color: AppColors.primary,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

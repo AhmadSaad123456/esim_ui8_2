@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_text_styles.dart';
+
 class NetworkCard extends StatelessWidget {
   const NetworkCard({super.key});
 
@@ -12,10 +13,10 @@ class NetworkCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(AppSizes.spacing15.r),
+      padding: EdgeInsets.all(AppDimens.spacing15.r),
       decoration: BoxDecoration(
         color: AppColors.esimCardBackground,
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius22.r),
+        borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius22.r),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,24 +61,24 @@ class NetworkInfoRow extends StatelessWidget {
           style: AppTextStyles.bodyTextStyle.copyWith(height: 1.5),
           maxLines: 1,
           presetFontSizes: [
-            AppSizes.fontSizeSmall.sp,
-            AppSizes.fontSizeSmall.sp - 1,
-            AppSizes.fontSizeSmall.sp - 2
+            AppDimens.fontSizeSmall.sp,
+            AppDimens.fontSizeSmall.sp - 1,
+            AppDimens.fontSizeSmall.sp - 2
           ],
         ),
         SizedBox(height: 10.h),
         AutoSizeText(
           value,
           style: AppTextStyles.bodyTextStyle.copyWith(
-            fontSize: AppSizes.fontSizeMedium.sp,
+            fontSize: AppDimens.fontSizeMedium.sp,
             fontWeight: FontWeight.w500,
             height: 1.1,
           ),
           maxLines: 1,
           presetFontSizes: [
-            AppSizes.fontSizeMedium.sp,
-            AppSizes.fontSizeMedium.sp - 1,
-            AppSizes.fontSizeMedium.sp - 2
+            AppDimens.fontSizeMedium.sp,
+            AppDimens.fontSizeMedium.sp - 1,
+            AppDimens.fontSizeMedium.sp - 2
           ],
         ),
       ],

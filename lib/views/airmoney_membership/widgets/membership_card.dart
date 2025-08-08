@@ -1,9 +1,8 @@
-// membership_card.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
 import '../../../constants/app_strings.dart';
+import '../../../constants/dimens.dart';
 
 class MembershipCard extends StatelessWidget {
   const MembershipCard({super.key});
@@ -12,33 +11,40 @@ class MembershipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.cardBorder, width: 1),
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
         color: AppColors.membershipCard,
+        borderRadius: BorderRadius.circular(AppDimens.radiusM.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            spreadRadius: 1,
+            blurRadius: 6,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       margin: EdgeInsets.symmetric(
-        horizontal: AppSizes.marginHorizontal.w,
-        vertical: AppSizes.marginVertical.h,
+        horizontal: AppDimens.marginHorizontal.w,
+        vertical: AppDimens.marginVertical.h,
       ),
-      padding: EdgeInsets.symmetric(vertical: AppSizes.mediumPadding.h),
+      padding: EdgeInsets.symmetric(vertical: AppDimens.spaceM.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSizes.mediumPadding.w),
+            padding: EdgeInsets.symmetric(horizontal: AppDimens.spaceM.w),
             child: Text(
               AppStrings.membershipStatus,
               style: TextStyle(
                 fontFamily: 'Afacad',
                 color: Colors.black,
-                fontSize: AppSizes.fontSizeLarge.sp,
+                fontSize: AppDimens.fontSizeMediumSmall.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
-          SizedBox(height: AppSizes.mediumSpacing.h),
+          SizedBox(height: AppDimens.spacing18.h),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSizes.mediumPadding.w),
+            padding: EdgeInsets.symmetric(horizontal: AppDimens.spaceM.w),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -47,7 +53,7 @@ class MembershipCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Afacad',
                     color: AppColors.textGray,
-                    fontSize: AppSizes.fontSizeSmall.sp,
+                    fontSize: AppDimens.fontSizeExtraSmall.sp,
                   ),
                 ),
                 Text(
@@ -55,13 +61,13 @@ class MembershipCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Afacad',
                     color: AppColors.textGray,
-                    fontSize: AppSizes.fontSizeSmall.sp,
+                    fontSize: AppDimens.fontSizeExtraSmall.sp,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: AppSizes.largeSpacing.h),
+          SizedBox(height: AppDimens.spaceL.h),
           Center(
             child: Column(
               children: [
@@ -70,17 +76,17 @@ class MembershipCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Afacad',
                     color: Colors.black,
-                    fontSize: AppSizes.fontSizeLarge.sp,
+                    fontSize: AppDimens.fontSizeMedium.sp,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: AppSizes.smallPadding.h),
+                SizedBox(height: AppDimens.spaceS.h),
                 Text(
                   AppStrings.remainingPurchase,
                   style: TextStyle(
                     fontFamily: 'Afacad',
                     color: AppColors.textGray,
-                    fontSize: AppSizes.fontSizeSmall.sp,
+                    fontSize: AppDimens.fontSizeExtraSmall.sp,
                   ),
                 ),
               ],

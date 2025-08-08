@@ -11,12 +11,12 @@ class SavedCardsTitleText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: AppDimens.savedCardsTitleBottomMargin.h),
+      margin: EdgeInsets.only(bottom: AppDimens.spacing24.h),
       child: Text(
         AppStrings.noSavedCardsTitle,
         style: TextStyle(
-          color: AppColors.titleTextColor,
-          fontSize: AppDimens.titleTextSize.sp,
+          color: AppColors.textDark, // Updated
+          fontSize: AppDimens.fontSizeMediumSmall.sp,
           fontWeight: FontWeight.bold,
           fontFamily: 'Afacad',
         ),

@@ -27,10 +27,10 @@ class AppAssets {
   static const String item5 = 'assets/images/item_5.png';
 
   // Flags
-  static const String unitedKingdomFlag = 'assets/images/united_kingdom.svg';
-  static const String argentinaFlag = 'assets/images/argentina.svg';
-  static const String brazilFlag = 'assets/images/brazil.svg';
-  static const String japanFlag = 'assets/images/japan.svg';
+  static const String unitedKingdomFlag = 'assets/images/flags/united_kingdom.svg';
+  static const String argentinaFlag = 'assets/images/flags/argentina.svg';
+  static const String brazilFlag = 'assets/images/flags/brazil.svg';
+  static const String japanFlag = 'assets/images/flags/japan.svg';
   static const String indiaFlag = 'assets/images/india.svg';
   static const String romaniaFlag = 'assets/images/romania.svg';
   static const String bahrainFlag = 'assets/images/bahrain.svg';

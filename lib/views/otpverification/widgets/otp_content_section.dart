@@ -2,9 +2,10 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:esim_ui8/views/otpverification/widgets/otp_digit_box.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_fonts.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_text_styles.dart';
 import '../../widgets/continue_button.dart';
@@ -29,7 +30,7 @@ class OtpContentSection extends StatelessWidget {
           SizedBox(height: OtpConstants.afterTitleSpacing.h),
           _buildSubtitle(),
           SizedBox(height: OtpConstants.afterSubtitleSpacing.h),
-          _buildOtpInputSection(context), // Pass context here
+          _buildOtpInputSection(context),
           SizedBox(height: OtpConstants.afterOtpSpacing.h),
           _buildSubmitButton(context),
         ],
@@ -55,7 +56,7 @@ class OtpContentSection extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppFonts.afacad,
             fontWeight: FontWeight.normal,
-            fontSize: AppSizes.fontSizeSmall.sp,
+            fontSize: AppDimens.fontSizeSmall.sp,
             color: AppColors.textSecondary,
           ),
         ),
@@ -65,7 +66,7 @@ class OtpContentSection extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppFonts.afacad,
             fontWeight: FontWeight.w500,
-            fontSize: AppSizes.fontSizeSmall.sp,
+            fontSize: AppDimens.fontSizeSmall.sp,
             color: AppColors.textSecondary,
           ),
         ),
@@ -73,7 +74,6 @@ class OtpContentSection extends StatelessWidget {
     );
   }
 
-  // Accept context as parameter
   Widget _buildOtpInputSection(BuildContext context) {
     return Center(
       child: Row(
@@ -83,7 +83,6 @@ class OtpContentSection extends StatelessWidget {
               (index) => OtpDigitBox(
             controller: controllers[index],
             onChanged: (value) {
-              // Handle OTP change directly here
               if (value.isNotEmpty && index < controllers.length - 1) {
                 FocusScope.of(context).nextFocus();
               }
@@ -120,9 +119,9 @@ class OtpContentSection extends StatelessWidget {
 }
 
 class OtpConstants {
-  static const double afterTitleSpacing = AppSizes.spacing19;
-  static const double afterSubtitleSpacing = AppSizes.spacing30;
-  static const double afterOtpSpacing = AppSizes.spacing30;
-  static const double subtitleSpacing = AppSizes.spacing4;
-  static const double contentHorizontalPadding = AppSizes.spacing15;
+  static const double afterTitleSpacing = AppDimens.spacing19;
+  static const double afterSubtitleSpacing = AppDimens.spacing30;
+  static const double afterOtpSpacing = AppDimens.spacing30;
+  static const double subtitleSpacing = AppDimens.spacing4;
+  static const double contentHorizontalPadding = AppDimens.spacing15;
 }

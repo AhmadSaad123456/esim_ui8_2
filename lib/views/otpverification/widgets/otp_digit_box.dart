@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_fonts.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 
 class OtpDigitBox extends StatelessWidget {
   final TextEditingController controller;
@@ -29,7 +29,7 @@ class OtpDigitBox extends StatelessWidget {
         obscuringCharacter: '•',
         style: TextStyle(
           fontFamily: AppFonts.afacad,
-          fontSize: AppSizes.fontSizeXLarge.sp,
+          fontSize: AppDimens.fontSizeXLarge.sp,
           fontWeight: FontWeight.w500,
         ),
         decoration: InputDecoration(

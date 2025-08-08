@@ -7,8 +7,7 @@ import '../../constants/app_colors.dart';
 import '../../constants/app_assets.dart';
 import '../../constants/app_strings.dart';
 import '../../constants/app_text_styles.dart';
-import '../../constants/app_sizes.dart';
-import '../../constants/dimens.dart';
+import '../../constants/dimens.dart'; // Updated import
 
 class MoreInfo extends StatefulWidget {
   const MoreInfo({super.key});
@@ -28,13 +27,13 @@ class MoreInfoState extends State<MoreInfo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: AppSizes.spacing16.h),
+              SizedBox(height: AppDimens.spacing16.h),
               Padding(
                 padding: EdgeInsets.only(
-                  left: AppSizes.paddingHeaderHorizontal.w,
-                  top: AppSizes.spacing13.h,
-                  bottom: AppSizes.spacing40.h,
-                  right: AppSizes.paddingHeaderHorizontal.w,
+                  left: AppDimens.paddingHeaderHorizontal.w,
+                  top: AppDimens.spacing13.h,
+                  bottom: AppDimens.spacing40.h,
+                  right: AppDimens.paddingHeaderHorizontal.w,
                 ),
                 child: Row(
                   children: [
@@ -42,7 +41,7 @@ class MoreInfoState extends State<MoreInfo> {
                       onTap: () => Navigator.of(context).pop(),
                       child: Icon(
                         Icons.arrow_back,
-                        size: AppSizes.iconSizeMedium.w,
+                        size: AppDimens.iconSizeMedium.w,
                         color: AppColors.textDark,
                       ),
                     ),
@@ -51,22 +50,22 @@ class MoreInfoState extends State<MoreInfo> {
                         child: Text(
                           AppStrings.moreInfoTitle,
                           style: AppTextStyles.titleStyle.copyWith(
-                            fontSize: AppSizes.fontSizeXLarge.sp,
+                            fontSize: AppDimens.fontSizeXLarge.sp,
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(width: AppSizes.iconSizeMedium.w),
+                    SizedBox(width: AppDimens.iconSizeMedium.w),
                   ],
                 ),
               ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: AppSizes.mediumPadding.w),
+                    padding: EdgeInsets.symmetric(horizontal: AppDimens.spacing16.w),
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+                        borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius.r),
                         color: AppColors.esimCardBackground,
                       ),
                       child: Column(
@@ -108,8 +107,8 @@ class MoreInfoState extends State<MoreInfo> {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: AppSizes.mediumPadding.h,
-            horizontal: AppSizes.spacing15.w,
+            vertical: AppDimens.spacing16.h,
+            horizontal: AppDimens.spacing15.w,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,30 +117,30 @@ class MoreInfoState extends State<MoreInfo> {
                 children: [
                   SvgPicture.asset(
                     iconAsset,
-                    width: AppSizes.iconSizeMedium.w,
-                    height: AppSizes.iconSizeMedium.h,
+                    width: AppDimens.iconSizeMedium.w,
+                    height: AppDimens.iconSizeMedium.h,
                   ),
-                  SizedBox(width: AppSizes.spacing17.w),
+                  SizedBox(width: AppDimens.spacing18.w),
                   Text(
                     title,
                     style: AppTextStyles.sectionTitle.copyWith(
-                      fontSize: AppSizes.fontSizeSmall.sp,
+                      fontSize: AppDimens.fontSizeSmall.sp,
                     ),
                   ),
                 ],
               ),
               SvgPicture.asset(
                 AppAssets.arrowLeft,
-                width: AppSizes.iconSizeMedium.w,
-                height: AppSizes.iconSizeMedium.h,
+                width: AppDimens.iconSizeMedium.w,
+                height: AppDimens.iconSizeMedium.h,
               ),
             ],
           ),
         ),
         if (showDivider)
           Divider(
-            height: AppSizes.spacingExtraSmall.h,
-            thickness: AppSizes.spacingExtraSmall.h,
+            height: AppDimens.spaceXXS.h,
+            thickness: AppDimens.spaceXXS.h,
             color: AppColors.cardBorder,
           ),
       ],

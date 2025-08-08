@@ -1,7 +1,8 @@
+// title_section.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 
 class TitleSection extends StatelessWidget {
   final String title;
@@ -32,7 +33,7 @@ class TitleSection extends StatelessWidget {
             style: titleStyle,
             maxLines: 1,
           ),
-          SizedBox(height: AppSizes.spacingSmall.h),
+          SizedBox(height: AppDimens.spaceS.h),
           AutoSizeText(
             subtitle,
             style: subtitleStyle,

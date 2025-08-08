@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_text_styles.dart';
+
 class SetupInstructions extends StatelessWidget {
   const SetupInstructions({super.key});
 
@@ -20,20 +21,20 @@ class SetupInstructions extends StatelessWidget {
           ),
           maxLines: 1,
           presetFontSizes: [
-            AppSizes.fontSizeSmall.sp,
-            AppSizes.fontSizeSmall.sp - 1,
-            AppSizes.fontSizeSmall.sp - 2
+            AppDimens.fontSizeSmall.sp,
+            AppDimens.fontSizeSmall.sp - 1,
+            AppDimens.fontSizeSmall.sp - 2
           ],
         ),
-        SizedBox(height: AppSizes.spacing8.h),
+        SizedBox(height: AppDimens.spacing8.h),
         AutoSizeText(
           AppStrings.setupInstructionsSteps,
           style: AppTextStyles.bodyTextStyle.copyWith(height: 1.5),
           maxLines: 5,
           presetFontSizes: [
-            AppSizes.fontSizeSmall.sp,
-            AppSizes.fontSizeSmall.sp - 1,
-            AppSizes.fontSizeSmall.sp - 2
+            AppDimens.fontSizeSmall.sp,
+            AppDimens.fontSizeSmall.sp - 1,
+            AppDimens.fontSizeSmall.sp - 2
           ],
         ),
       ],

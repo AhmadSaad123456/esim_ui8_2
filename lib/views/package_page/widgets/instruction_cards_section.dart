@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:esim_ui8/constants/app_sizes.dart';
+import 'package:esim_ui8/constants/dimens.dart';
 import 'package:esim_ui8/constants/app_strings.dart';
 import 'package:esim_ui8/constants/app_assets.dart';
 import 'package:esim_ui8/views/activate_your_esim/activate_your_esim_page.dart';
@@ -50,7 +50,7 @@ class InstructionCardsSection extends StatelessWidget {
     ];
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.marginHorizontal.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.marginHorizontal.w),
       child: Column(
         children: instructions
             .map((item) => InstructionCard(item: item))

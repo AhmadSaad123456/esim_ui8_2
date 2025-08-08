@@ -1,9 +1,8 @@
-// widgets/network_info_row.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 
 class NetworkInfoRow extends StatelessWidget {
   final String title;
@@ -26,24 +25,32 @@ class NetworkInfoRow extends StatelessWidget {
             fontFamily: 'Afacad',
             fontWeight: FontWeight.w400,
             color: AppColors.textGray,
-            fontSize: AppSizes.fontSizeSmall.sp,
+            fontSize: AppDimens.fontSizeS.sp,
             height: 1.5,
           ),
           maxLines: 1,
-          presetFontSizes: [AppSizes.fontSizeSmall.sp, AppSizes.fontSizeSmall.sp - 1, AppSizes.fontSizeSmall.sp - 2],
+          presetFontSizes: [
+            AppDimens.fontSizeS.sp,
+            AppDimens.fontSizeS.sp - 1,
+            AppDimens.fontSizeS.sp - 2
+          ],
         ),
-        SizedBox(height: AppSizes.spacingExtraSmall.h),
+        SizedBox(height: AppDimens.spaceXS.h),
         AutoSizeText(
           value,
           style: TextStyle(
             fontFamily: 'Afacad',
             fontWeight: FontWeight.w700,
             color: AppColors.textGray,
-            fontSize: AppSizes.fontSizeMedium.sp,
+            fontSize: AppDimens.fontSizeM.sp,
             height: 1.1,
           ),
           maxLines: 1,
-          presetFontSizes: [AppSizes.fontSizeMedium.sp, AppSizes.fontSizeMedium.sp - 1, AppSizes.fontSizeMedium.sp - 2],
+          presetFontSizes: [
+            AppDimens.fontSizeM.sp,
+            AppDimens.fontSizeM.sp - 1,
+            AppDimens.fontSizeM.sp - 2
+          ],
         ),
       ],
     );

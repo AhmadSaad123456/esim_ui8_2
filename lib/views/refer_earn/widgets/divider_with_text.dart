@@ -22,7 +22,7 @@ class DividerWithText extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Afacad',
                 color: AppColors.subTextColor,
-                fontSize: AppDimens.textSizeXSmall,
+                fontSize: AppDimens.fontSizeExtraSmall.sp,
               ),
             ),
           ),

@@ -21,7 +21,7 @@ class AppStrings {
   static const String countryName = "America";
   static const String dataPlan = "3GB/60min";
   static const String validity = "Valid for 24 Days";
-  static const String voucherPrompt = "Do you have an Airmoney or eSIM voucher code?";
+  static const String voucherPrompt = "Do you have an Airmoney or\neSIM voucher code?";
   static const String voucherDetails = "Redeem your voucher code to add Airmoney or an eSIM to your account effortlessly.";
   static const String redeemVoucher = "Redeem Voucher";
   static const String membershipStatus = "Membership Status";
@@ -187,7 +187,7 @@ class AppStrings {
   static const String submitButton = 'Submit';
   static const String savedCardsTitle = "Saved cards";
   static const String noSavedCardsTitle = "You dont have any saved cards yet";
-  static const String noSavedCardsDescription = "When you add a new card, you'll see your saved card details here";
+  static const String noSavedCardsDescription = "When you add a new card, you'll see\nyour saved card details here";
   static const String addNewCardButton = "Add New Card";
   static const String secureCheckout = "Secure Checkout";
   static const String deviceCompatibilityNotice = "Before placing your order, please ensure your device is eSIM compatible and network-unlocked.";
@@ -199,6 +199,18 @@ class AppStrings {
   static const String validity24Days = "Valid for 24 Days";
   static const String countryAmerica = "America";
   static const String price53 = "\$53.3";
+  static const String activate = 'Activate';
+  static const String plan3GB60min = "3GB/60min";
+  static const String price53_3 = "\$53.3";
+  static const String networkTMobile = "T.Mobile";
+  static const String countryBahrain = "Bahrain";
+  static const String countryUSA = "USA";
+  static const String countryRomania = "Romania";
+  static const String networkTelstra = "Telstra";
+  static const String networkVodafone = "Vodafone";
+  static const String networkOpts = "opts";
+
+
 
   static const List<Map<String, String>> languageList = [
     {"name": "English", "code": "EN"},

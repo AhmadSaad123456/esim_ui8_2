@@ -1,6 +1,7 @@
+// woman_image.dart
 import 'package:flutter/material.dart';
 import '../../../constants/app_assets.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 
 class WomanImage extends StatelessWidget {
   const WomanImage({super.key});
@@ -9,8 +10,8 @@ class WomanImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       AppAssets.woman,
-      width: AppSizes.womanWidth,
-      height: AppSizes.womanHeight,
+      width: AppDimens.womanWidth,
+      height: AppDimens.womanHeight,
       fit: BoxFit.contain,
     );
   }

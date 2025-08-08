@@ -1,8 +1,6 @@
-// widgets/title_section.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
 
 class TitleSection extends StatelessWidget {
   final String title;
@@ -23,7 +21,7 @@ class TitleSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.spacing19.h),
+      padding: EdgeInsets.only(bottom: AppDimens.spacing19.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

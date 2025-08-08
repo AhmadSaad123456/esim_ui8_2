@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_text_styles.dart';
 
@@ -15,11 +15,11 @@ class SearchBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.marginHorizontal.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.marginHorizontal.w),
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.countryCardBackground,
-          borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+          borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius.r),
         ),
         child: TextField(
           controller: controller,
@@ -49,7 +49,7 @@ class SearchBarWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppDimens.spaceS.w),
                 ],
               ),
             ),

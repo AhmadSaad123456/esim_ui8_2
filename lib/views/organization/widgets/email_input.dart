@@ -1,10 +1,10 @@
-// widgets/email_input.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../constants/app_assets.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart';
+
 class EmailInput extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -27,29 +27,29 @@ class EmailInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+        borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius.r),
         color: AppColors.esimCardBackground,
       ),
-      padding: EdgeInsets.all(AppSizes.spacingSmall22.w),
+      padding: EdgeInsets.all(AppDimens.spacingSmall22.w),
       margin: EdgeInsets.only(bottom: bottomMargin),
       child: Row(
         children: [
           Container(
-            width: AppSizes.headerIconSize.w,
-            height: AppSizes.headerIconSize.h,
+            width: AppDimens.headerIconSize.w,
+            height: AppDimens.headerIconSize.h,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizes.countryFlagSize.r),
+              borderRadius: BorderRadius.circular(AppDimens.countryFlagSize.r),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(0.r),
               child: SvgPicture.asset(
                 AppAssets.message2,
-                width: AppSizes.iconSizeMedium.w,
-                height: AppSizes.iconSizeMedium.h,
+                width: AppDimens.iconSizeMedium.w,
+                height: AppDimens.iconSizeMedium.h,
               ),
             ),
           ),
-          SizedBox(width: AppSizes.spacing18.w),
+          SizedBox(width: AppDimens.spacing18.w),
           Expanded(
             child: TextFormField(
               controller: controller,

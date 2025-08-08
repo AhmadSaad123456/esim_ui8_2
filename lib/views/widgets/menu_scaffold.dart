@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../country_list/widgets/custom_bottom_navbar.dart';
+import 'custom_bottom_navbar.dart';
 import '../home_screen/widgets/main_screen_menu.dart';
 
 class MenuScaffold extends StatefulWidget {

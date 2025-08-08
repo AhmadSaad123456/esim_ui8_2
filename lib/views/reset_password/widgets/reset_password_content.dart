@@ -1,9 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../constants/app_strings.dart';
 import '../../widgets/continue_button.dart';
-import '../../otpverification/otpverification.dart';
+import '../../otpverification/otpverification.dart'; // تأكد إن هذا الكلاس موجود
 import '../../widgets/password_input_widget.dart';
 
 class ResetPasswordContent extends StatelessWidget {
@@ -76,7 +77,7 @@ class ResetPasswordContent extends StatelessWidget {
   void _navigateToOtpVerification(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const OtpVerification()),
+      MaterialPageRoute(builder: (context) => const OtpVerification()),
     );
   }
 }

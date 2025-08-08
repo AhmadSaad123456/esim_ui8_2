@@ -28,16 +28,13 @@ class BaseScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: backgroundColor,
-      body: SafeArea(
-        top: safeAreaTop,
-        bottom: safeAreaBottom,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildToolbar(context),
-            Expanded(child: child),
-          ],
-        ),
+      // REMOVED SAFEAREA WRAPPER
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildToolbar(context),
+          Expanded(child: child),
+        ],
       ),
     );
   }
@@ -71,7 +68,7 @@ class BaseScreen extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'AFacade',
                   color: const Color(0xFF252525),
-                  fontSize: 22.sp,
+                  fontSize: 20.sp,
                   fontWeight: FontWeight.bold,
                 ),
               ),

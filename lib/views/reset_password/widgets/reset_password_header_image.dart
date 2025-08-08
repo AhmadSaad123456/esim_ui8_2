@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_assets.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 import '../../forgot_password/widgets/header_image.dart';
 
 class ResetPasswordHeaderImage extends StatelessWidget {
@@ -12,10 +11,10 @@ class ResetPasswordHeaderImage extends StatelessWidget {
     return HeaderImage(
       backgroundImage: AppAssets.background2,
       foregroundImage: AppAssets.model,
-      backgroundWidth: AppSizes.backgroundWidth2,
-      backgroundHeight: AppSizes.backgroundHeight2,
-      foregroundWidth: AppSizes.womanWidth2,
-      foregroundHeight: AppSizes.womanHeight2,
+      backgroundWidth: AppDimens.backgroundWidth2, // 264.77
+      backgroundHeight: AppDimens.backgroundHeight2, // 198.49
+      foregroundWidth: AppDimens.womanWidth2, // 204.0
+      foregroundHeight: AppDimens.womanHeight2, // 224.0
     );
   }
 }

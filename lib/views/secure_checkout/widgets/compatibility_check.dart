@@ -1,11 +1,11 @@
+// compatibility_check.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:esim_ui8/constants/app_assets.dart';
 import 'package:esim_ui8/constants/app_colors.dart';
 import 'package:esim_ui8/constants/app_strings.dart';
-
-import '../../../constants/dimens.dart';
+import 'package:esim_ui8/constants/dimens.dart';
 
 class CompatibilityCheck extends StatelessWidget {
   final bool isChecked;
@@ -27,7 +27,7 @@ class CompatibilityCheck extends StatelessWidget {
           onChanged: onChanged,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
-        SizedBox(width: AppDimens.space8.w),
+        SizedBox(width: AppDimens.spaceS.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,16 +37,16 @@ class CompatibilityCheck extends StatelessWidget {
                 maxLines: 2,
                 style: TextStyle(
                   color: AppColors.textSecondary,
-                  fontSize: AppDimens.font14.sp,
+                  fontSize: AppDimens.fontSizeS.sp,
                   fontFamily: AppAssets.afacadFont,
                 ),
               ),
-              SizedBox(height: AppDimens.space8.h),
+              SizedBox(height: AppDimens.spaceS.h),
               AutoSizeText(
                 AppStrings.learnMore,
                 style: TextStyle(
                   color: AppColors.textPrimary,
-                  fontSize: AppDimens.font18.sp,
+                  fontSize: AppDimens.fontSizeL.sp,
                   fontWeight: FontWeight.bold,
                   fontFamily: AppAssets.afacadFont,
                 ),

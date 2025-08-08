@@ -1,8 +1,10 @@
+// forgot_password_page.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../constants/app_assets.dart' show AppAssets;
 import '../../constants/app_colors.dart';
-import '../../constants/app_sizes.dart';
+import '../../constants/dimens.dart';
 import '../../constants/app_strings.dart';
 import '../../constants/app_text_styles.dart';
 import '../reset_password/reset_password_page.dart';
@@ -20,15 +22,16 @@ class ForgotPasswordPage extends StatelessWidget {
       appBar: _buildAppBar(),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSizes.forgotPasswordInputHorizontalPadding.w),
+          padding: EdgeInsets.symmetric(
+              horizontal: AppDimens.forgotPasswordInputHorizontalPadding.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 20.h), // Standardized top spacing
+              SizedBox(height: AppDimens.forgotPasswordTopSpacing.h),
               _buildHeaderImage(),
-              SizedBox(height: 60.h), // Changed to 60 (matches other pages)
+              SizedBox(height: AppDimens.forgotPasswordAfterImageSpacing.h),
               _buildTitleSection(),
-              SizedBox(height: AppSizes.forgotPasswordAfterTitleSpacing.h),
+              SizedBox(height: AppDimens.forgotPasswordAfterTitleSpacing.h),
               _buildInputSection(context),
             ],
           ),
@@ -49,10 +52,10 @@ class ForgotPasswordPage extends StatelessWidget {
     return HeaderImage(
       backgroundImage: AppAssets.background2,
       foregroundImage: AppAssets.modal,
-      backgroundWidth: AppSizes.backgroundWidth2,
-      backgroundHeight: AppSizes.backgroundHeight2,
-      foregroundWidth: AppSizes.womanWidth2,
-      foregroundHeight: AppSizes.womanHeight2,
+      backgroundWidth: AppDimens.backgroundWidth2,
+      backgroundHeight: AppDimens.backgroundHeight2,
+      foregroundWidth: AppDimens.womanWidth2,
+      foregroundHeight: AppDimens.womanHeight2,
     );
   }
 
@@ -62,19 +65,20 @@ class ForgotPasswordPage extends StatelessWidget {
       subtitle: AppStrings.homeTitle,
       titleStyle: AppTextStyles.titleStyle,
       subtitleStyle: AppTextStyles.subtitleStyle,
-      horizontalPadding: AppSizes.forgotPasswordInputHorizontalPadding.w,
+      horizontalPadding: AppDimens.forgotPasswordInputHorizontalPadding.w,
     );
   }
 
   Widget _buildInputSection(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.forgotPasswordInputHorizontalPadding.w),
+      padding: EdgeInsets.symmetric(
+          horizontal: AppDimens.forgotPasswordInputHorizontalPadding.w),
       child: Column(
         children: [
           const EmailInputWidget(
             hintText: AppStrings.emailOrMobileHint,
           ),
-          SizedBox(height: AppSizes.forgotPasswordAfterInputSpacing.h),
+          SizedBox(height: AppDimens.forgotPasswordAfterInputSpacing.h),
           _buildSubmitButton(context),
         ],
       ),

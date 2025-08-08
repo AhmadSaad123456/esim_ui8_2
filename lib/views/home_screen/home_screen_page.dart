@@ -1,20 +1,16 @@
-// lib/views/home_screen/home_screen.dart
-
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import '../../constants/app_strings.dart';
 import '../../constants/app_colors.dart';
-import '../../constants/app_sizes.dart';
+import '../../constants/dimens.dart';
 import '../../models/country_model.dart';
 import '../../models/destination_model.dart';
 import '../../models/dummy_data.dart';
-
+import '../../router/app_router.dart';
 import '../country_list/country_list_page.dart';
-import '../country_list/widgets/custom_bottom_navbar.dart';
 import '../details/widgets/app_header_main.dart';
 import '../my_sim/my_sim_page.dart';
 import '../package_page/package_page.dart';
@@ -22,8 +18,8 @@ import '../secure_checkout/secure_checkout_page.dart';
 import '../wallet/saved/saved_card.dart';
 import '../wallet/wallet_page_1.dart' show WalletPage;
 import '../wallet_main/wallet_main_page.dart' hide WalletPage;
-
 import '../widgets/menu_scaffold.dart';
+import 'home_screen_helper.dart';
 import 'widgets/country_item.dart';
 import 'widgets/destination_card.dart';
 import 'widgets/logout_popup_widget.dart';
@@ -35,25 +31,36 @@ import 'widgets/select_plan_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
+  static const String routeName = AppRouter.homeScreen;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  bool _walletOnboarded = false;
-  bool _showNavBar = true;
-  int _selectedFilter = 0;
-  int _currentNavIndex = 0;
-  final TextEditingController _searchController = TextEditingController();
-  DateTime? _lastBackPressTime;
+  late final HomeScreenHelper _helper;
+  final List<Color> _planCardColors = [
+    AppColors.esimCard,
+    const Color(0xFFD6F2E5),
+    const Color(0xFFF9E1D9),
+    const Color(0xFFE5D8F0),
+    const Color(0xFFF7F3E6),
+  ];
 
-  void _onHomeTap() {
-    setState(() {
-      _currentNavIndex = 0;
-      _showNavBar = true;
-    });
+  @override
+  void initState() {
+    super.initState();
+    _helper = HomeScreenHelper();
+    _helper.init();
   }
+
+  @override
+  void dispose() {
+    _helper.dispose();
+    super.dispose();
+  }
+
+  void _onHomeTap() => _helper.onHomeTap();
 
   void _navigateToWalletOnboarding() {
     Navigator.push(
@@ -69,10 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   onNext: () {
                     Navigator.pop(context);
                     Navigator.pop(context);
-                    setState(() {
-                      _walletOnboarded = true;
-                      _currentNavIndex = 2;
-                    });
+                    _helper.completeWalletOnboarding();
                   },
                 ),
               ),
@@ -83,95 +87,24 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCurrentTab(BoxConstraints constraints) {
-    switch (_currentNavIndex) {
-      case 0:
-        return SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Column(
-              children: [
-                Builder(builder: (innerCtx) {
-                  return AppHeaderMain(
-                    onProfileTap: innerCtx.toggleMenu!,
-                    userName: AppStrings.jhonHead,
-                    balance: '\$54.65',
-                  );
-                }),
-                SizedBox(height: AppSizes.paddingMedium.h),
-                SearchBarWidget(controller: _searchController),
-                SizedBox(height: AppSizes.paddingLarge.h),
-                SegmentedFilter(
-                  selectedIndex: _selectedFilter,
-                  onTap: (i) => setState(() => _selectedFilter = i),
-                ),
-                SizedBox(height: AppSizes.paddingMedium.h),
-                _buildContentForFilter(),
-              ],
-            ),
+  Future<bool> _handleBackPressed() async {
+    final action = _helper.handleBackPressed();
+    switch (action) {
+      case BackPressAction.popTab:
+        return false;
+      case BackPressAction.showSnackBar:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Press back again to exit'),
+            duration: Duration(seconds: 2),
           ),
         );
-      case 1:
-        return const CurrentEsim();
-      case 2:
-        return _walletOnboarded
-            ? const PackagePage()
-            : const SizedBox.shrink();
-      case 3:
-        return WalletMainPage(
-          onWalletMembershipOpened: () => setState(() => _showNavBar = false),
-          onWalletMembershipClosed: () => setState(() => _showNavBar = true),
-        );
+        return false;
+      case BackPressAction.showLogoutDialog:
+        _showLogoutDialog();
+        return false;
       default:
-        return Container();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: _handleBackPressed,
-      child: MenuScaffold(
-        backgroundColor: Colors.white,
-        showNavBar: _showNavBar,
-        currentNavIndex: _currentNavIndex,
-        onNavTap: (idx) {
-          if (idx == 2 && !_walletOnboarded) {
-            _navigateToWalletOnboarding();
-          } else {
-            setState(() => _currentNavIndex = idx);
-          }
-        },
-        onHomeTap: _onHomeTap,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return _buildCurrentTab(constraints);
-          },
-        ),
-      ),
-    );
-  }
-
-  Future<bool> _handleBackPressed() async {
-    if (_currentNavIndex == 2) {
-      setState(() => _currentNavIndex = 0);
-      return false;
-    }
-    final now = DateTime.now();
-    final recent = _lastBackPressTime == null ||
-        now.difference(_lastBackPressTime!) > const Duration(seconds: 2);
-    if (recent) {
-      _lastBackPressTime = now;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Press back again to exit'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-      return false;
-    } else {
-      _showLogoutDialog();
-      return false;
+        return false;
     }
   }
 
@@ -181,39 +114,23 @@ class _HomeScreenState extends State<HomeScreen> {
       barrierColor: Colors.transparent,
       builder: (_) => LogoutDialog(
         onCancel: () => Navigator.pop(context),
-        onLogout: () {
-          Navigator.pop(context);
-        },
+        onLogout: () => Navigator.pop(context),
       ),
     );
   }
 
   Widget _buildContentForFilter() {
-    switch (_selectedFilter) {
-      case 0:
-        return Column(
-          children: [
-            _buildPopularDestinations(DummyData.filterDataList[0].destinations),
-            SizedBox(height: AppSizes.spacing32.h),
-            _buildCountryList(DummyData.filterDataList[0].countries),
-            SizedBox(height: AppSizes.spacing32.h),
-          ],
-        );
-      case 1:
-        return Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSizes.marginHorizontal.w),
-          child: const RegionList(),
-        );
-      case 2:
-        return _buildGlobalContent();
-      default:
-        return const SizedBox.shrink();
-    }
+    return _helper.buildContentForFilter(
+      context: context,
+      buildPopularDestinations: _buildPopularDestinations,
+      buildCountryList: _buildCountryList,
+      buildGlobalContent: _buildGlobalContent,
+    );
   }
 
   Widget _buildPopularDestinations(List<Destination> items) {
     return Padding(
-      padding: EdgeInsets.only(left: AppSizes.marginHorizontal.w, top: 10.h),
+      padding: EdgeInsets.only(left: AppDimens.marginHorizontal.w, top: 10.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -221,22 +138,22 @@ class _HomeScreenState extends State<HomeScreen> {
             AppStrings.popularDestinations,
             maxLines: 1,
             style: GoogleFonts.inter(
-              fontSize: 16.sp,
+              fontSize: AppDimens.fontSizeM.sp,
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
             ),
           ),
-          SizedBox(height: AppSizes.spacingSmall.h),
+          SizedBox(height: AppDimens.spaceS.h),
           SizedBox(
             height: 166.h,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: items.length,
               separatorBuilder: (_, __) =>
-                  SizedBox(width: AppSizes.spacingSmall.w),
+                  SizedBox(width: AppDimens.spaceS.w),
               padding: EdgeInsets.only(
                 left: 0,
-                right: AppSizes.marginHorizontal.w,
+                right: AppDimens.marginHorizontal.w,
               ),
               itemBuilder: (_, idx) => SizedBox(
                 width: 227.w,
@@ -251,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildCountryList(List<Country> countries) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.marginHorizontal.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.marginHorizontal.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -259,12 +176,12 @@ class _HomeScreenState extends State<HomeScreen> {
             AppStrings.countrySectionTitle,
             maxLines: 1,
             style: GoogleFonts.inter(
-              fontSize: 16.sp,
+              fontSize: AppDimens.fontSizeM.sp,
               fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
             ),
           ),
-          SizedBox(height: AppSizes.spacingSmall.h),
+          SizedBox(height: AppDimens.spaceS.h),
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -272,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
             itemBuilder: (_, i) {
               final c = countries[i];
               return Padding(
-                padding: EdgeInsets.only(bottom: AppSizes.spacingSmall.h),
+                padding: EdgeInsets.only(bottom: AppDimens.spaceS.h),
                 child: GestureDetector(
                   onTap: () {
                     if (c.name == 'United Kingdom') {
@@ -296,12 +213,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildGlobalContent() {
     final plans = DummyData.globalPlans;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.marginHorizontal.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.marginHorizontal.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SelectPlanWidget(),
-          SizedBox(height: AppSizes.paddingMedium.h),
+          SizedBox(height: AppDimens.spaceM.h),
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -309,19 +226,19 @@ class _HomeScreenState extends State<HomeScreen> {
             itemBuilder: (_, idx) {
               final plan = plans[idx];
               return Padding(
-                padding: EdgeInsets.only(bottom: AppSizes.paddingMedium.h),
+                padding: EdgeInsets.only(bottom: AppDimens.spaceM.h),
                 child: GestureDetector(
                   onTap: () {
                     if (idx == 0) {
                       Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => const SecureCheckout(),
+                          builder: (_) => const SecureCheckoutPage(),
                         ),
                       );
-                    } else if (!_walletOnboarded) {
+                    } else if (!_helper.stateNotifier.value.walletOnboarded) {
                       _navigateToWalletOnboarding();
                     } else {
-                      setState(() => _currentNavIndex = 2);
+                      _helper.setCurrentNavIndex(2);
                     }
                   },
                   child: PlanCard(
@@ -331,7 +248,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     validity: plan.validity,
                     price: plan.price,
                     providerImagePath: plan.image,
-                    backgroundColor: plan.color,
+                    backgroundColor: _planCardColors[idx],
                   ),
                 ),
               );
@@ -339,6 +256,79 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<HomeScreenState>(
+      valueListenable: _helper.stateNotifier,
+      builder: (context, state, _) {
+        return WillPopScope(
+          onWillPop: _handleBackPressed,
+          child: MenuScaffold(
+            backgroundColor: Colors.white,
+            showNavBar: state.showNavBar,
+            currentNavIndex: state.currentNavIndex,
+            onNavTap: (idx) {
+              if (idx == 2 && !state.walletOnboarded) {
+                _navigateToWalletOnboarding();
+              } else {
+                _helper.setCurrentNavIndex(idx);
+              }
+            },
+            onHomeTap: _onHomeTap,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                switch (state.currentNavIndex) {
+                  case 0:
+                    return SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints:
+                        BoxConstraints(minHeight: constraints.maxHeight),
+                        child: Column(
+                          children: [
+                            Builder(builder: (innerCtx) {
+                              return AppHeaderMain(
+                                onProfileTap: innerCtx.toggleMenu!,
+                                userName: AppStrings.jhonHead,
+                                balance: '\$54.65',
+                              );
+                            }),
+                            SizedBox(height: AppDimens.spaceM.h),
+                            SearchBarWidget(controller: _helper.searchController),
+                            SizedBox(height: AppDimens.spaceL.h),
+                            SegmentedFilter(
+                              selectedIndex: state.selectedFilter,
+                              onTap: _helper.setSelectedFilter,
+                            ),
+                            SizedBox(height: AppDimens.spaceM.h),
+                            _buildContentForFilter(),
+                          ],
+                        ),
+                      ),
+                    );
+                  case 1:
+                    return const CurrentEsim();
+                  case 2:
+                    return state.walletOnboarded
+                        ? const PackagePage()
+                        : const SizedBox.shrink();
+                  case 3:
+                    return WalletMainPage(
+                      onWalletMembershipOpened: () =>
+                          _helper.setShowNavBar(false),
+                      onWalletMembershipClosed: () =>
+                          _helper.setShowNavBar(true),
+                    );
+                  default:
+                    return Container();
+                }
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -1,10 +1,10 @@
+// esim_tab_bar.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_text_styles.dart';
-
 
 class EsimTabBar extends StatelessWidget {
   final int selectedIndex;
@@ -19,11 +19,11 @@ class EsimTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.marginHorizontal.w),
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.marginHorizontal.w),
       child: Row(
         children: [
           _buildTab(0, AppStrings.currentESims),
-          SizedBox(width: AppSizes.spacing21.w),
+          SizedBox(width: AppDimens.spacing21.w),
           _buildTab(1, AppStrings.archivedESims),
         ],
       ),
@@ -37,7 +37,7 @@ class EsimTabBar extends StatelessWidget {
         child: Container(
           height: 48.h,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppSizes.cardBorderRadius.r),
+            borderRadius: BorderRadius.circular(AppDimens.cardBorderRadius.r),
             color: selectedIndex == index
                 ? AppColors.esimCardBackground
                 : AppColors.scaffoldBackground,
@@ -46,7 +46,7 @@ class EsimTabBar extends StatelessWidget {
             child: Text(
               text,
               style: AppTextStyles.tabTextStyle.copyWith(
-                fontSize: 14.sp,
+                fontSize: AppDimens.fontSizeS.sp,
                 color: selectedIndex == index
                     ? AppColors.textGray
                     : AppColors.secondaryText,

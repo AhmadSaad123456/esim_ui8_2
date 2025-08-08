@@ -10,10 +10,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2  # Or latest
   flutter_screenutil: ^5.7.0
   flutter_svg: ^2.0.7
   auto_size_text: ^3.0.0
-  google_fonts: ^4.0.4
+  google_fonts: ^6.1.0
+  go_router: ^14.0.4
 
   cupertino_icons: ^1.0.8
 
@@ -38,12 +42,11 @@ flutter:
     - assets/images/google.svg
     - assets/images/model.png
     - assets/images/profile.svg
-    - assets/images/ellipse.svg
     - assets/images/country.png
-    - assets/images/united_kingdom.svg
-    - assets/images/argentina.svg
-    - assets/images/japan.svg
-    - assets/images/brazil.svg
+    - assets/images/flags/united_kingdom.svg
+    - assets/images/flags/argentina.svg
+    - assets/images/flags/japan.svg
+    - assets/images/flags/brazil.svg
     - assets/images/Home.svg
     - assets/images/Movie.svg
     - assets/images/wallet.svg
@@ -113,15 +116,10 @@ flutter:
     - assets/images/iphone.png
     - assets/images/start.svg
     - assets/images/code.png
-    - assets/images/country.svg
-    - assets/images/wallet.svg
-    - assets/images/message_2.svg
-    - assets/images/whatsapp.svg
-    - assets/images/copy.svg
-    - assets/images/facebook.svg
-    - assets/images/messenger.svg
     - assets/images/profile_54.png
     - assets/images/profile_67.png
+    - assets/images/ellipse.svg
+
 
 fonts:
   - family: Afacad

@@ -1,10 +1,11 @@
+// instruction_video_header.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_fonts.dart';
-import '../../../constants/app_sizes.dart';
+import '../../../constants/dimens.dart'; // Updated import
 import '../../../constants/app_strings.dart';
 
 class InstructionVideoHeader extends StatelessWidget {
@@ -16,8 +17,8 @@ class InstructionVideoHeader extends StatelessWidget {
       AppStrings.instructionVideo,
       style: TextStyle(
         fontFamily: AppFonts.afacad,
-        color: AppColors.warningTextColor,
-        fontSize: AppSizes.fontSizeLarge.sp,
+        color: AppColors.textDark,
+        fontSize: AppDimens.fontSizeL.sp,
         fontWeight: FontWeight.w600,
         height: 1.1,
       ),
